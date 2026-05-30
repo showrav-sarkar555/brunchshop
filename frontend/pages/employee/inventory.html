@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory - Branch Shop Management</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../../js/theme.js"></script>
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="sidebar-brand">
+                <i class="fas fa-store"></i>
+                <span>BranchShop</span>
+            </a>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pos.html" class="nav-link">
+                    <i class="fas fa-cash-register"></i>
+                    <span>Point of Sale</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="inventory.html" class="nav-link active">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="defects.html" class="nav-link">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Report Defect</span>
+                </a>
+                <a href="sales-history.html" class="nav-link">
+                    <i class="fas fa-receipt"></i>
+                    <span>My Sales</span>
+                </a>
+                <a href="returns.html" class="nav-link">
+                    <i class="fas fa-undo-alt"></i>
+                    <span>Returns & Exchange</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">
+                    <span id="user-initial">E</span>
+                </div>
+                <div class="user-details">
+                    <div class="user-name" id="user-name">Employee</div>
+                    <div class="user-role" id="user-branch">Branch</div>
+                </div>
+                <button class="btn-icon btn-ghost" onclick="logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Branch Inventory</h1>
+            </div>
+            <div class="header-right">
+                <div class="branch-info">
+                    <i class="fas fa-store-alt"></i>
+                    <span id="current-branch">Loading...</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content-body">
+                <!-- Stats -->
+                <div class="stats-grid" id="inventory-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Products</h3>
+                            <p class="stat-value" id="stat-total">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>In Stock</h3>
+                            <p class="stat-value" id="stat-in-stock">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Low Stock</h3>
+                            <p class="stat-value" id="stat-low">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Out of Stock</h3>
+                            <p class="stat-value" id="stat-out">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="filters-row">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="search-input" placeholder="Search products...">
+                            </div>
+                            <div class="filter-group">
+                                <select id="category-filter" class="form-control">
+                                    <option value="">All Categories</option>
+                                </select>
+                                <select id="status-filter" class="form-control">
+                                    <option value="">All Status</option>
+                                    <option value="in-stock">In Stock</option>
+                                    <option value="low">Low Stock</option>
+                                    <option value="out">Out of Stock</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-clipboard-list"></i> Inventory Items
+                        </h3>
+                        <span class="badge badge-primary" id="item-count">0 items</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>SKU</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table">
+                                <tr>
+                                    <td colspan="7" class="text-center">
+                                        <div class="loading-spinner">
+                                            <i class="fas fa-spinner fa-spin fa-2x"></i>
+                                            <p>Loading inventory...</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-overlay" onclick="closeDetailModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Product Details</h3>
+                <button class="modal-close" onclick="closeDetailModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="detail-content">
+                <!-- Product details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Close</button>
+                <button type="button" class="btn btn-warning" onclick="reportDefect()">
+                    <i class="fas fa-exclamation-triangle"></i> Report Defect
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        // Check authentication
+        if (!checkAuth('employee')) {
+            // Will redirect
+        }
+
+        let inventory = [];
+        let categories = new Set();
+        let currentProduct = null;
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Load user info
+        function loadUserInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                const branchName = user.branch?.name || 'No Branch';
+                
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-branch').textContent = branchName;
+                document.getElementById('current-branch').textContent = branchName;
+                
+                // Set user initial
+                const initial = user.name.charAt(0).toUpperCase();
+                document.getElementById('user-initial').textContent = initial;
+            }
+        }
+
+        // Load inventory
+        async function loadInventory() {
+            try {
+                console.log('Loading inventory...');
+                const response = await api.inventory.getAll();
+                console.log('Inventory response:', response);
+                
+                if (response && response.success) {
+                    inventory = response.data || [];
+                    
+                    // Extract categories
+                    categories.clear();
+                    inventory.forEach(item => {
+                        if (item.product?.category) {
+                            categories.add(item.product.category);
+                        }
+                    });
+
+                    populateCategoryFilter();
+                    updateStats();
+                    renderInventory();
+                } else {
+                    inventory = [];
+                    updateStats();
+                    renderInventory();
+                    showToast('No inventory data available', 'info');
+                }
+            } catch (error) {
+                console.error('Error loading inventory:', error);
+                inventory = [];
+                updateStats();
+                renderInventory();
+                showToast('Failed to load inventory: ' + (error.message || 'Unknown error'), 'error');
+            }
+        }
+
+        // Populate category filter
+        function populateCategoryFilter() {
+            const select = document.getElementById('category-filter');
+            select.innerHTML = '<option value="">All Categories</option>' + 
+                [...categories].sort().map(cat => 
+                    `<option value="${cat}">${cat}</option>`
+                ).join('');
+        }
+
+        // Update stats
+        function updateStats() {
+            const total = inventory.length;
+            const inStock = inventory.filter(i => i.quantity > (i.product?.reorderLevel || 10)).length;
+            const lowStock = inventory.filter(i => i.quantity > 0 && i.quantity <= (i.product?.reorderLevel || 10)).length;
+            const outStock = inventory.filter(i => i.quantity === 0).length;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-in-stock').textContent = inStock;
+            document.getElementById('stat-low').textContent = lowStock;
+            document.getElementById('stat-out').textContent = outStock;
+        }
+
+        // Get inventory status
+        function getStockStatus(item) {
+            if (item.quantity === 0) return 'out';
+            if (item.quantity <= (item.product?.reorderLevel || 10)) return 'low';
+            return 'in-stock';
+        }
+
+        // Render inventory table
+        function renderInventory() {
+            const search = document.getElementById('search-input').value.toLowerCase();
+            const category = document.getElementById('category-filter').value;
+            const status = document.getElementById('status-filter').value;
+
+            let filtered = inventory.filter(item => {
+                if (!item.product) return false;
+                
+                // Search filter
+                const searchMatch = !search || 
+                    item.product.name.toLowerCase().includes(search) ||
+                    item.product.sku.toLowerCase().includes(search) ||
+                    (item.product.barcode && item.product.barcode.toLowerCase().includes(search));
+                
+                // Category filter
+                const categoryMatch = !category || item.product.category === category;
+                
+                // Status filter
+                const itemStatus = getStockStatus(item);
+                const statusMatch = !status || itemStatus === status;
+
+                return searchMatch && categoryMatch && statusMatch;
+            });
+
+            document.getElementById('item-count').textContent = `${filtered.length} items`;
+
+            const tbody = document.getElementById('inventory-table');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            <div class="empty-state">
+                                <i class="fas fa-box-open fa-3x mb-3" style="opacity: 0.5;"></i>
+                                <p>No products found</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                const status = getStockStatus(item);
+                let statusClass = 'success';
+                let statusText = 'In Stock';
+                
+                if (status === 'low') {
+                    statusClass = 'warning';
+                    statusText = 'Low Stock';
+                } else if (status === 'out') {
+                    statusClass = 'danger';
+                    statusText = 'Out of Stock';
+                }
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="product-info">
+                                <strong>${item.product.name}</strong>
+                                ${item.product.barcode ? `<span class="text-muted text-sm">${item.product.barcode}</span>` : ''}
+                            </div>
+                        </td>
+                        <td><code>${item.product.sku}</code></td>
+                        <td><span class="badge badge-secondary">${item.product.category}</span></td>
+                        <td>${formatCurrency(item.product.price)}</td>
+                        <td>
+                            <strong class="${status === 'out' ? 'text-danger' : status === 'low' ? 'text-warning' : ''}">${item.quantity}</strong>
+                            <span class="text-muted">/ ${item.product.reorderLevel || 10}</span>
+                        </td>
+                        <td><span class="badge badge-${statusClass}">${statusText}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-ghost" onclick="viewProduct('${item._id}')" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // View product details
+        function viewProduct(inventoryId) {
+            console.log('viewProduct called with ID:', inventoryId);
+            console.log('Current inventory array:', inventory);
+            
+            const item = inventory.find(i => i._id === inventoryId);
+            console.log('Found item:', item);
+            
+            if (!item) {
+                showToast('Inventory item not found', 'error');
+                return;
+            }
+            
+            if (!item.product) {
+                showToast('Product information is missing', 'error');
+                return;
+            }
+
+            currentProduct = item;
+            const product = item.product;
+            const status = getStockStatus(item);
+            let statusClass = 'success';
+            let statusText = 'In Stock';
+            
+            if (status === 'low') {
+                statusClass = 'warning';
+                statusText = 'Low Stock';
+            } else if (status === 'out') {
+                statusClass = 'danger';
+                statusText = 'Out of Stock';
+            }
+
+            document.getElementById('detail-content').innerHTML = `
+                <div class="product-detail">
+                    <div class="detail-header">
+                        <div class="detail-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="detail-title">
+                            <h2>${product.name}</h2>
+                            <p class="text-muted">${product.sku}</p>
+                        </div>
+                        <span class="badge badge-${statusClass} badge-lg">${statusText}</span>
+                    </div>
+
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Category</label>
+                            <span>${product.category}</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Price</label>
+                            <span class="text-primary font-bold">${formatCurrency(product.price)}</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Cost Price</label>
+                            <span>${formatCurrency(product.costPrice || 0)}</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Current Stock</label>
+                            <span class="${status === 'out' ? 'text-danger' : status === 'low' ? 'text-warning' : ''} font-bold">${item.quantity}</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Reorder Level</label>
+                            <span>${product.reorderLevel || 10}</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Barcode</label>
+                            <span>${product.barcode || 'N/A'}</span>
+                        </div>
+                    </div>
+
+                    ${product.description ? `
+                        <div class="detail-section">
+                            <label>Description</label>
+                            <p>${product.description}</p>
+                        </div>
+                    ` : ''}
+
+                    <div class="detail-section">
+                        <label>Last Updated</label>
+                        <p>${formatDateTime(item.updatedAt)}</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('detail-modal').classList.add('open');
+        }
+
+        // Close detail modal
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.remove('open');
+            currentProduct = null;
+        }
+
+        // Report defect for current product
+        function reportDefect() {
+            console.log('reportDefect called');
+            console.log('currentProduct:', currentProduct);
+            
+            if (!currentProduct) {
+                console.error('No currentProduct');
+                showToast('No product selected', 'error');
+                return;
+            }
+            if (!currentProduct.product || !currentProduct.product._id) {
+                console.error('No product or product._id');
+                showToast('Product information is missing', 'error');
+                return;
+            }
+            
+            // Get product ID BEFORE closing modal (which nulls currentProduct)
+            const productId = currentProduct.product._id;
+            console.log('Redirecting to defects page with product ID:', productId);
+            
+            // Close modal and redirect
+            closeDetailModal();
+            window.location.href = `defects.html?product=${productId}`;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup event listeners
+            document.getElementById('search-input').addEventListener('input', renderInventory);
+            document.getElementById('category-filter').addEventListener('change', renderInventory);
+            document.getElementById('status-filter').addEventListener('change', renderInventory);
+
+            // Set initial empty state
+            updateStats();
+            renderInventory();
+            
+            loadUserInfo();
+            loadInventory();
+        });
+    </script>
+
+    <style>
+        .product-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .text-sm {
+            font-size: 0.75rem;
+        }
+
+        .product-detail {
+            padding: 1rem 0;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .detail-title {
+            flex: 1;
+        }
+
+        .detail-title h2 {
+            margin-bottom: 0.25rem;
+        }
+
+        .badge-lg {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .detail-item label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-item span {
+            font-size: 1rem;
+        }
+
+        .detail-section {
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 1rem;
+        }
+
+        .detail-section label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .font-bold {
+            font-weight: 600;
+        }
+
+        .text-warning {
+            color: #F59E0B !important;
+        }
+
+        .text-danger {
+            color: #EF4444 !important;
+        }
+
+        code {
+            background: var(--bg-secondary);
+            padding: 0.125rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .detail-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</body>
+</html>

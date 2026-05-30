@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers - Branch Shop Management</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../../js/theme.js"></script>
+    <style>
+        .tier-badge {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            padding: 0.2rem 0.6rem; border-radius: 9999px;
+            font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .tier-bronze   { background: rgba(205, 127, 50, 0.15);  color: #cd7f32; border: 1px solid #cd7f32; }
+        .tier-silver   { background: rgba(192, 192, 192, 0.15); color: #9aa0a6; border: 1px solid #9aa0a6; }
+        .tier-gold     { background: rgba(255, 193, 7, 0.15);   color: #ffc107; border: 1px solid #ffc107; }
+        .tier-platinum { background: rgba(0, 188, 212, 0.15);   color: #00bcd4; border: 1px solid #00bcd4; }
+        .points-pill {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            padding: 0.2rem 0.6rem; border-radius: 9999px;
+            background: var(--gradient-primary); color: #fff; font-weight: 600; font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="sidebar-brand">
+                <i class="fas fa-store"></i>
+                <span>BranchShop</span>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Management</div>
+                <a href="branches.html" class="nav-link"><i class="fas fa-store-alt"></i><span>Branches</span></a>
+                <a href="products.html" class="nav-link"><i class="fas fa-box"></i><span>Products</span></a>
+                <a href="inventory.html" class="nav-link"><i class="fas fa-boxes"></i><span>Inventory</span></a>
+                <a href="stock-transfers.html" class="nav-link"><i class="fas fa-truck"></i><span>Stock Transfers</span></a>
+                <a href="employees.html" class="nav-link"><i class="fas fa-users"></i><span>Employees</span></a>
+                <a href="customers.html" class="nav-link active"><i class="fas fa-user-friends"></i><span>Customers</span></a>
+                <a href="offers.html" class="nav-link"><i class="fas fa-tags"></i><span>Offers</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="sales.html" class="nav-link"><i class="fas fa-receipt"></i><span>Sales</span></a>
+                <a href="defects.html" class="nav-link"><i class="fas fa-exclamation-triangle"></i><span>Defect Reports</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Analytics</div>
+                <a href="reports.html" class="nav-link"><i class="fas fa-chart-bar"></i><span>Reports</span></a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar"><span id="user-initial">A</span></div>
+                <div class="user-details">
+                    <div class="user-name" id="user-name">Admin</div>
+                    <div class="user-role" id="user-role">Administrator</div>
+                </div>
+                <button class="btn-icon btn-ghost" onclick="logout()" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1 class="page-title">Customers & Loyalty</h1>
+            </div>
+            <div class="header-right"></div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Stats -->
+            <div class="stats-grid mb-4">
+                <div class="stat-card">
+                    <div class="stat-card-header"><div class="stat-icon primary"><i class="fas fa-user-friends"></i></div></div>
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">Total Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header"><div class="stat-icon warning"><i class="fas fa-crown"></i></div></div>
+                    <div class="stat-value" id="stat-platinum">0</div>
+                    <div class="stat-label">Platinum Tier</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header"><div class="stat-icon success"><i class="fas fa-medal"></i></div></div>
+                    <div class="stat-value" id="stat-gold">0</div>
+                    <div class="stat-label">Gold Tier</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header"><div class="stat-icon info"><i class="fas fa-coins"></i></div></div>
+                    <div class="stat-value" id="stat-points">0</div>
+                    <div class="stat-label">Total Points Issued</div>
+                </div>
+            </div>
+
+            <!-- Page Header + Add -->
+            <div class="page-header">
+                <h1>All Customers</h1>
+                <div style="display:flex; gap:0.75rem;">
+                    <input type="text" id="search-input" class="form-control" placeholder="Search by name, phone, email..." style="width:280px;">
+                    <select id="tier-filter" class="form-control" style="width:160px;">
+                        <option value="">All tiers</option>
+                        <option value="bronze">Bronze</option>
+                        <option value="silver">Silver</option>
+                        <option value="gold">Gold</option>
+                        <option value="platinum">Platinum</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="openCustomerModal()"><i class="fas fa-plus"></i> Add Customer</button>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="card">
+                <div class="card-body" style="padding:0;">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Tier</th>
+                                    <th>Points</th>
+                                    <th>Total Spent</th>
+                                    <th>Purchases</th>
+                                    <th>Last Purchase</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-tbody">
+                                <tr><td colspan="8" class="text-center text-muted">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal" id="customer-modal">
+        <div class="modal-overlay" onclick="closeCustomerModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Add Customer</h3>
+                <button class="modal-close" onclick="closeCustomerModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="customer-id">
+                <div class="form-group">
+                    <label class="form-label">Name *</label>
+                    <input type="text" id="customer-name-input" class="form-control" placeholder="Customer full name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone *</label>
+                    <input type="tel" id="customer-phone-input" class="form-control" placeholder="+8801XXXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="customer-email-input" class="form-control" placeholder="customer@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Address</label>
+                    <textarea id="customer-address-input" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notes</label>
+                    <textarea id="customer-notes-input" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCustomerModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveCustomer()"><i class="fas fa-save"></i> Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Adjust Points Modal -->
+    <div class="modal" id="points-modal">
+        <div class="modal-overlay" onclick="closePointsModal()"></div>
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3 class="modal-title">Adjust Loyalty Points</h3>
+                <button class="modal-close" onclick="closePointsModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted mb-3">Customer: <strong id="points-customer-name">-</strong> (Current: <span id="points-current">0</span>)</p>
+                <div class="form-group">
+                    <label class="form-label">Points (use negative to deduct)</label>
+                    <input type="number" id="points-delta" class="form-control" placeholder="e.g. 50 or -20">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Reason</label>
+                    <input type="text" id="points-reason" class="form-control" placeholder="Reason for adjustment">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePointsModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveAdjustment()"><i class="fas fa-coins"></i> Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        if (!checkAuth('admin')) {}
+
+        let customers = [];
+        let editingId = null;
+        let pointsTargetId = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserInfo();
+            loadStats();
+            loadCustomers();
+            document.getElementById('search-input').addEventListener('input', debounce(loadCustomers, 300));
+            document.getElementById('tier-filter').addEventListener('change', loadCustomers);
+        });
+
+        function loadUserInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('user-name').textContent = getUserDisplayName(user);
+                document.getElementById('user-role').textContent = user.role || '';
+                document.getElementById('user-initial').textContent = getUserInitial(user);
+            }
+        }
+
+        function debounce(fn, ms) {
+            let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+        }
+
+        async function loadStats() {
+            try {
+                const res = await api.customers.getStats();
+                if (!res.success) return;
+                document.getElementById('stat-total').textContent = res.data.total;
+                const byTier = Object.fromEntries((res.data.byTier || []).map(t => [t._id, t.count]));
+                document.getElementById('stat-platinum').textContent = byTier.platinum || 0;
+                document.getElementById('stat-gold').textContent = byTier.gold || 0;
+                const totalPoints = (res.data.topSpenders || []).reduce((a, b) => a + (b.loyaltyPoints || 0), 0);
+                document.getElementById('stat-points').textContent = totalPoints;
+            } catch (e) { console.error(e); }
+        }
+
+        async function loadCustomers() {
+            const search = document.getElementById('search-input').value.trim();
+            const tier = document.getElementById('tier-filter').value;
+            const tbody = document.getElementById('customers-tbody');
+            tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">Loading...</td></tr>';
+            try {
+                const res = await api.customers.getAll({
+                    ...(search && { search }),
+                    ...(tier && { tier }),
+                    limit: 100
+                });
+                if (!res.success) throw new Error('Failed');
+                customers = res.data;
+                if (!customers.length) {
+                    tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No customers found</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = customers.map(c => `
+                    <tr>
+                        <td><strong>${escapeHtml(c.name)}</strong>${c.email ? `<br><small class="text-muted">${escapeHtml(c.email)}</small>` : ''}</td>
+                        <td>${escapeHtml(c.phone)}</td>
+                        <td><span class="tier-badge tier-${c.tier}"><i class="fas fa-star"></i> ${c.tier}</span></td>
+                        <td><span class="points-pill"><i class="fas fa-coins"></i> ${c.loyaltyPoints || 0}</span></td>
+                        <td>${formatCurrency(c.totalSpent || 0)}</td>
+                        <td>${c.totalPurchases || 0}</td>
+                        <td>${c.lastPurchaseAt ? new Date(c.lastPurchaseAt).toLocaleDateString() : '<span class="text-muted">Never</span>'}</td>
+                        <td class="table-actions">
+                            <button class="btn btn-sm btn-ghost" onclick="openPointsModal('${c._id}')" title="Adjust points"><i class="fas fa-coins"></i></button>
+                            <button class="btn btn-sm btn-ghost" onclick="editCustomer('${c._id}')" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-ghost" onclick="deleteCustomer('${c._id}')" title="Delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-danger">Error: ${e.message}</td></tr>`;
+            }
+        }
+
+        function escapeHtml(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function openCustomerModal() {
+            editingId = null;
+            document.getElementById('modal-title').textContent = 'Add Customer';
+            ['customer-id','customer-name-input','customer-phone-input','customer-email-input','customer-address-input','customer-notes-input']
+                .forEach(id => document.getElementById(id).value = '');
+            document.getElementById('customer-modal').classList.add('open');
+        }
+
+        function closeCustomerModal() {
+            document.getElementById('customer-modal').classList.remove('open');
+        }
+
+        function editCustomer(id) {
+            const c = customers.find(x => x._id === id);
+            if (!c) return;
+            editingId = id;
+            document.getElementById('modal-title').textContent = 'Edit Customer';
+            document.getElementById('customer-id').value = id;
+            document.getElementById('customer-name-input').value = c.name || '';
+            document.getElementById('customer-phone-input').value = c.phone || '';
+            document.getElementById('customer-email-input').value = c.email || '';
+            document.getElementById('customer-address-input').value = c.address || '';
+            document.getElementById('customer-notes-input').value = c.notes || '';
+            document.getElementById('customer-modal').classList.add('open');
+        }
+
+        async function saveCustomer() {
+            const data = {
+                name: document.getElementById('customer-name-input').value.trim(),
+                phone: document.getElementById('customer-phone-input').value.trim(),
+                email: document.getElementById('customer-email-input').value.trim(),
+                address: document.getElementById('customer-address-input').value.trim(),
+                notes: document.getElementById('customer-notes-input').value.trim()
+            };
+            if (!data.name || !data.phone) {
+                showToast('Name and phone are required', 'error'); return;
+            }
+            try {
+                const res = editingId
+                    ? await api.customers.update(editingId, data)
+                    : await api.customers.create(data);
+                if (!res.success) throw new Error(res.message || 'Failed');
+                showToast(editingId ? 'Customer updated' : 'Customer created', 'success');
+                closeCustomerModal();
+                loadCustomers(); loadStats();
+            } catch (e) {
+                showToast(e.message, 'error');
+            }
+        }
+
+        async function deleteCustomer(id) {
+            if (!confirm('Deactivate this customer?')) return;
+            try {
+                await api.customers.delete(id);
+                showToast('Customer deactivated', 'success');
+                loadCustomers(); loadStats();
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        function openPointsModal(id) {
+            const c = customers.find(x => x._id === id);
+            if (!c) return;
+            pointsTargetId = id;
+            document.getElementById('points-customer-name').textContent = c.name;
+            document.getElementById('points-current').textContent = c.loyaltyPoints || 0;
+            document.getElementById('points-delta').value = '';
+            document.getElementById('points-reason').value = '';
+            document.getElementById('points-modal').classList.add('open');
+        }
+
+        function closePointsModal() {
+            document.getElementById('points-modal').classList.remove('open');
+            pointsTargetId = null;
+        }
+
+        async function saveAdjustment() {
+            const points = parseInt(document.getElementById('points-delta').value, 10);
+            const reason = document.getElementById('points-reason').value.trim();
+            if (!Number.isFinite(points) || points === 0) {
+                showToast('Enter a non-zero point value', 'error'); return;
+            }
+            try {
+                const res = await api.customers.adjustPoints(pointsTargetId, { points, reason });
+                if (!res.success) throw new Error(res.message);
+                showToast('Points adjusted', 'success');
+                closePointsModal(); loadCustomers(); loadStats();
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

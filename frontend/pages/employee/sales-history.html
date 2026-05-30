@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sales - Branch Shop Management</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../../js/theme.js"></script>
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="sidebar-brand">
+                <i class="fas fa-store"></i>
+                <span>BranchShop</span>
+            </a>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pos.html" class="nav-link">
+                    <i class="fas fa-cash-register"></i>
+                    <span>Point of Sale</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="inventory.html" class="nav-link">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="defects.html" class="nav-link">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Report Defect</span>
+                </a>
+                <a href="sales-history.html" class="nav-link active">
+                    <i class="fas fa-receipt"></i>
+                    <span>My Sales</span>
+                </a>
+                <a href="returns.html" class="nav-link">
+                    <i class="fas fa-undo-alt"></i>
+                    <span>Returns & Exchange</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">
+                    <span id="user-initial">E</span>
+                </div>
+                <div class="user-details">
+                    <div class="user-name" id="user-name">Employee</div>
+                    <div class="user-role" id="user-branch">Branch</div>
+                </div>
+                <button class="btn-icon btn-ghost" onclick="logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">My Sales History</h1>
+            </div>
+            <div class="header-right">
+                <div class="branch-info">
+                    <i class="fas fa-store-alt"></i>
+                    <span id="current-branch">Loading...</span>
+                </div>
+                <button class="btn btn-primary" onclick="window.location.href='pos.html'">
+                    <i class="fas fa-plus"></i> New Sale
+                </button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content-body">
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Today's Revenue</h3>
+                            <p class="stat-value" id="stat-today-revenue">৳0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Today's Transactions</h3>
+                            <p class="stat-value" id="stat-today-count">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Revenue</h3>
+                            <p class="stat-value" id="stat-total-revenue">৳0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Transactions</h3>
+                            <p class="stat-value" id="stat-total-count">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="filters-row">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="search-input" placeholder="Search by invoice number...">
+                            </div>
+                            <div class="filter-group">
+                                <input type="date" id="date-from" class="form-control">
+                                <input type="date" id="date-to" class="form-control">
+                                <select id="payment-filter" class="form-control">
+                                    <option value="">All Payments</option>
+                                    <option value="cash">Cash</option>
+                                    <option value="card">Card</option>
+                                    <option value="mobile">All Mobile</option>
+                                    <option value="mobile_bkash">bKash</option>
+                                    <option value="mobile_rocket">Rocket</option>
+                                    <option value="mobile_nagad">Nagad</option>
+                                </select>
+                                <button class="btn btn-secondary" onclick="applyFilters()">
+                                    <i class="fas fa-filter"></i> Filter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-history"></i> Sales Transactions
+                        </h3>
+                        <span class="badge badge-primary" id="sales-count">0 sales</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Date & Time</th>
+                                    <th>Items</th>
+                                    <th>Payment</th>
+                                    <th>Total</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-table">
+                                <tr>
+                                    <td colspan="6" class="text-center">
+                                        <div class="loading-spinner">
+                                            <i class="fas fa-spinner fa-spin fa-2x"></i>
+                                            <p>Loading sales...</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="table-footer" id="pagination-container">
+                        <div class="pagination-info" id="pagination-info">
+                            Showing 0 entries
+                        </div>
+                        <div class="pagination" id="pagination">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    <!-- Sale Detail Modal -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-overlay" onclick="closeDetailModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Sale Details</h3>
+                <button class="modal-close" onclick="closeDetailModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="detail-content">
+                <!-- Sale details will be loaded here -->
+            </div>
+            <div class="modal-footer" id="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Close</button>
+                <button type="button" class="btn btn-primary" onclick="printReceipt()">
+                    <i class="fas fa-print"></i> Print Receipt
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        // Check authentication
+        if (!checkAuth('employee')) {
+            // Will redirect
+        }
+
+        let sales = [];
+        let currentSale = null;
+        let currentPage = 1;
+        const itemsPerPage = 10;
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Load user info
+        function loadUserInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                const branchName = user.branch?.name || 'No Branch';
+                
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-branch').textContent = branchName;
+                document.getElementById('current-branch').textContent = branchName;
+                
+                // Set user initial
+                const initial = user.name.charAt(0).toUpperCase();
+                document.getElementById('user-initial').textContent = initial;
+            }
+        }
+
+        // Load sales
+        async function loadSales() {
+            try {
+                console.log('Loading sales...');
+                const response = await api.sales.getAll();
+                console.log('Sales response:', response);
+                
+                if (response && response.success) {
+                    sales = response.data || [];
+                    updateStats();
+                    renderSales();
+                } else {
+                    sales = [];
+                    updateStats();
+                    renderSales();
+                    showToast('No sales data available', 'info');
+                }
+            } catch (error) {
+                console.error('Error loading sales:', error);
+                sales = [];
+                updateStats();
+                renderSales();
+                showToast('Failed to load sales history: ' + (error.message || 'Unknown error'), 'error');
+            }
+        }
+
+        // Update stats
+        function updateStats() {
+            const today = new Date().toDateString();
+            const todaySales = sales.filter(s => new Date(s.createdAt).toDateString() === today);
+            
+            const todayRevenue = todaySales.reduce((sum, s) => sum + s.grandTotal, 0);
+            const totalRevenue = sales.reduce((sum, s) => sum + s.grandTotal, 0);
+
+            document.getElementById('stat-today-revenue').textContent = formatCurrency(todayRevenue);
+            document.getElementById('stat-today-count').textContent = todaySales.length;
+            document.getElementById('stat-total-revenue').textContent = formatCurrency(totalRevenue);
+            document.getElementById('stat-total-count').textContent = sales.length;
+        }
+
+        // Apply filters
+        function applyFilters() {
+            currentPage = 1;
+            renderSales();
+        }
+
+        // Render sales table
+        function renderSales() {
+            const search = document.getElementById('search-input').value.toLowerCase();
+            const dateFrom = document.getElementById('date-from').value;
+            const dateTo = document.getElementById('date-to').value;
+            const payment = document.getElementById('payment-filter').value;
+
+            let filtered = sales.filter(sale => {
+                // Search filter
+                const searchMatch = !search || 
+                    sale.invoiceNumber.toLowerCase().includes(search) ||
+                    (sale.customerName && sale.customerName.toLowerCase().includes(search));
+                
+                // Date filters
+                const saleDate = new Date(sale.createdAt).toISOString().split('T')[0];
+                const fromMatch = !dateFrom || saleDate >= dateFrom;
+                const toMatch = !dateTo || saleDate <= dateTo;
+                
+                // Payment filter - handle mobile sub-types
+                let paymentMatch = !payment;
+                if (payment === 'mobile') {
+                    // Match all mobile payment types
+                    paymentMatch = sale.paymentMethod && sale.paymentMethod.startsWith('mobile');
+                } else if (payment) {
+                    paymentMatch = sale.paymentMethod === payment;
+                }
+
+                return searchMatch && fromMatch && toMatch && paymentMatch;
+            });
+
+            // Sort by date descending
+            filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            // Pagination
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const paginatedSales = filtered.slice(startIndex, startIndex + itemsPerPage);
+
+            document.getElementById('sales-count').textContent = `${filtered.length} sales`;
+
+            const tbody = document.getElementById('sales-table');
+
+            if (paginatedSales.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            <div class="empty-state">
+                                <i class="fas fa-receipt fa-3x mb-3" style="opacity: 0.5;"></i>
+                                <p>No sales found</p>
+                                <button class="btn btn-primary mt-3" onclick="window.location.href='pos.html'">
+                                    <i class="fas fa-plus"></i> Create Sale
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                document.getElementById('pagination-container').style.display = 'none';
+                return;
+            }
+
+            tbody.innerHTML = paginatedSales.map(sale => {
+                const itemCount = sale.items.reduce((sum, i) => sum + i.quantity, 0);
+                let paymentIcon = 'fas fa-money-bill-wave';
+                if (sale.paymentMethod === 'card') paymentIcon = 'fas fa-credit-card';
+                if (sale.paymentMethod && sale.paymentMethod.startsWith('mobile')) paymentIcon = 'fas fa-mobile-alt';
+                
+                // Get friendly payment method name
+                let paymentMethodName = sale.paymentMethod;
+                if (sale.paymentMethod === 'mobile_bkash') paymentMethodName = 'bKash';
+                else if (sale.paymentMethod === 'mobile_rocket') paymentMethodName = 'Rocket';
+                else if (sale.paymentMethod === 'mobile_nagad') paymentMethodName = 'Nagad';
+                
+                // Payment status badge
+                let statusBadge = '';
+                if (sale.paymentStatus === 'pending') {
+                    statusBadge = '<span class="badge badge-warning"><i class="fas fa-clock"></i> Pending</span>';
+                }
+
+                return `
+                    <tr>
+                        <td>
+                            <code>${sale.invoiceNumber}</code>
+                        </td>
+                        <td>
+                            <div>${formatDate(sale.createdAt)}</div>
+                            <div class="text-muted text-sm">${formatTime(sale.createdAt)}</div>
+                        </td>
+                        <td>
+                            <strong>${itemCount}</strong> item${itemCount !== 1 ? 's' : ''}
+                        </td>
+                        <td>
+                            <span class="payment-badge">
+                                <i class="${paymentIcon}"></i>
+                                <span class="text-capitalize">${paymentMethodName}</span>
+                            </span>
+                            ${statusBadge}
+                        </td>
+                        <td>
+                            <strong class="text-primary">${formatCurrency(sale.grandTotal)}</strong>
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-ghost" onclick="viewSale('${sale._id}')" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                ${sale.paymentStatus === 'pending' ? `
+                                    <button class="btn btn-sm btn-success" onclick="markAsPaid('${sale._id}')" title="Mark as Paid">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                ` : ''}
+                                ${isEligibleForReturn(sale) ? `
+                                    <button class="btn btn-sm btn-outline-primary" onclick="initiateReturn('${sale._id}')" title="Return/Exchange">
+                                        <i class="fas fa-undo-alt"></i>
+                                    </button>`
+                                : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Render pagination
+            renderPagination(filtered.length, totalPages);
+        }
+
+        // Render pagination
+        function renderPagination(totalItems, totalPages) {
+            const container = document.getElementById('pagination-container');
+            container.style.display = 'flex';
+
+            const startItem = (currentPage - 1) * itemsPerPage + 1;
+            const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+
+            document.getElementById('pagination-info').textContent = 
+                `Showing ${startItem}-${endItem} of ${totalItems} entries`;
+
+            const pagination = document.getElementById('pagination');
+            let html = '';
+
+            // Previous button
+            html += `
+                <button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+
+            // Page buttons
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `
+                        <button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">
+                            ${i}
+                        </button>
+                    `;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += '<span class="page-ellipsis">...</span>';
+                }
+            }
+
+            // Next button
+            html += `
+                <button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+
+            pagination.innerHTML = html;
+        }
+
+        // Go to page
+        function goToPage(page) {
+            currentPage = page;
+            renderSales();
+        }
+
+        // View sale details
+        function viewSale(saleId) {
+            const sale = sales.find(s => s._id === saleId);
+            if (!sale) return;
+
+            currentSale = sale;
+
+            document.getElementById('detail-content').innerHTML = `
+                <div class="sale-detail">
+                    <div class="sale-header">
+                        <div>
+                            <h2>Invoice: ${sale.invoiceNumber}</h2>
+                            <p class="text-muted">${formatDateTime(sale.createdAt)}</p>
+                        </div>
+                        ${sale.customerName ? `<span class="customer-name"><i class="fas fa-user"></i> ${sale.customerName}</span>` : ''}
+                    </div>
+
+                    <div class="sale-items">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th class="text-center">Qty</th>
+                                    <th class="text-right">Price</th>
+                                    <th class="text-right">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${sale.items.map(item => `
+                                    <tr>
+                                        <td>
+                                            ${item.product?.name || 'Unknown Product'}
+                                            <br><span class="text-muted text-sm">${item.product?.sku || ''}</span>
+                                        </td>
+                                        <td class="text-center">${item.quantity}</td>
+                                        <td class="text-right">${formatCurrency(item.price)}</td>
+                                        <td class="text-right">${formatCurrency(item.total)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="sale-totals">
+                        <div class="total-row">
+                            <span>Subtotal</span>
+                            <span>${formatCurrency(sale.subtotal)}</span>
+                        </div>
+                        ${sale.discount > 0 ? `
+                            <div class="total-row discount">
+                                <span>Discount</span>
+                                <span>-${formatCurrency(sale.discount)}</span>
+                            </div>
+                        ` : ''}
+                        <div class="total-row">
+                            <span>Tax</span>
+                            <span>${formatCurrency(sale.tax || 0)}</span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>Grand Total</span>
+                            <span>${formatCurrency(sale.grandTotal)}</span>
+                        </div>
+                    </div>
+
+                    <div class="sale-payment">
+                        <span class="payment-method-large">
+                            <i class="fas fa-${sale.paymentMethod === 'cash' ? 'money-bill-wave' : sale.paymentMethod === 'card' ? 'credit-card' : 'mobile-alt'}"></i>
+                            Paid by ${sale.paymentMethod}
+                        </span>
+                    </div>
+                </div>
+            `;
+
+            // Update modal footer with Return button if eligible
+            const modalFooter = document.getElementById('modal-footer');
+            if (isEligibleForReturn(sale)) {
+                modalFooter.innerHTML = `
+                    <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Close</button>
+                    <button type="button" class="btn btn-warning" onclick="initiateReturn('${sale._id}')">
+                        <i class="fas fa-undo-alt"></i> Return/Exchange
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="printReceipt()">
+                        <i class="fas fa-print"></i> Print Receipt
+                    </button>
+                `;
+            } else {
+                modalFooter.innerHTML = `
+                    <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="printReceipt()">
+                        <i class="fas fa-print"></i> Print Receipt
+                    </button>
+                `;
+            }
+
+            document.getElementById('detail-modal').classList.add('open');
+        }
+
+        // Close detail modal
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.remove('open');
+            currentSale = null;
+        }
+
+        // Print receipt
+        function printReceipt() {
+            if (!currentSale) return;
+            
+            const user = getCurrentUser();
+            const receiptWindow = window.open('', '_blank');
+            receiptWindow.document.write(`
+                <html>
+                <head>
+                    <title>Receipt - ${currentSale.invoiceNumber}</title>
+                    <style>
+                        body { font-family: 'Courier New', monospace; max-width: 300px; margin: 0 auto; padding: 20px; }
+                        .header { text-align: center; border-bottom: 1px dashed #000; padding-bottom: 10px; margin-bottom: 10px; }
+                        .info { margin-bottom: 10px; }
+                        .items { width: 100%; border-collapse: collapse; }
+                        .items th, .items td { text-align: left; padding: 5px 0; }
+                        .items th:last-child, .items td:last-child { text-align: right; }
+                        .totals { border-top: 1px dashed #000; margin-top: 10px; padding-top: 10px; }
+                        .total-row { display: flex; justify-content: space-between; }
+                        .grand-total { font-weight: bold; font-size: 1.2em; margin-top: 10px; }
+                        .footer { text-align: center; margin-top: 20px; border-top: 1px dashed #000; padding-top: 10px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h2>BranchShop</h2>
+                        <p>${user?.branchName || ''}</p>
+                    </div>
+                    <div class="info">
+                        <p>Invoice: ${currentSale.invoiceNumber}</p>
+                        <p>Date: ${formatDateTime(currentSale.createdAt)}</p>
+                        ${currentSale.customerName ? `<p>Customer: ${currentSale.customerName}</p>` : ''}
+                    </div>
+                    <table class="items">
+                        <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+                        ${currentSale.items.map(item => `
+                            <tr>
+                                <td>${item.product?.name || 'Unknown'}</td>
+                                <td>${item.quantity}</td>
+                                <td>${formatCurrency(item.total)}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+                    <div class="totals">
+                        <div class="total-row"><span>Subtotal:</span><span>${formatCurrency(currentSale.subtotal)}</span></div>
+                        ${currentSale.discount > 0 ? `<div class="total-row"><span>Discount:</span><span>-${formatCurrency(currentSale.discount)}</span></div>` : ''}
+                        <div class="total-row grand-total"><span>Total:</span><span>${formatCurrency(currentSale.grandTotal)}</span></div>
+                    </div>
+                    <p>Payment: ${currentSale.paymentMethod}</p>
+                    <div class="footer">
+                        <p>Thank you for shopping!</p>
+                    </div>
+                </body>
+                </html>
+            `);
+            receiptWindow.document.close();
+            receiptWindow.print();
+        }
+
+        // Format time
+        function formatTime(dateString) {
+            return new Date(dateString).toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Check if sale is eligible for return (within 3 days)
+        function isEligibleForReturn(sale) {
+            const saleDate = new Date(sale.createdAt);
+            const now = new Date();
+            const daysDiff = (now - saleDate) / (1000 * 60 * 60 * 24);
+            return daysDiff <= 3;
+        }
+
+        // Mark a pending mobile payment as paid
+        async function markAsPaid(saleId) {
+            if (!confirm('Are you sure you want to mark this payment as received?')) {
+                return;
+            }
+
+            try {
+                const response = await api.sales.updatePaymentStatus(saleId, 'paid');
+                if (response.success) {
+                    showToast('Payment marked as received!', 'success');
+                    loadSales(); // Refresh the list
+                } else {
+                    showToast(response.message || 'Failed to update payment status', 'error');
+                }
+            } catch (error) {
+                console.error('Error updating payment status:', error);
+                showToast('Error updating payment status', 'error');
+            }
+        }
+
+        // Initiate return - redirect to returns page with sale ID
+        function initiateReturn(saleId) {
+            console.log('Initiating return for sale:', saleId);
+            // Store the sale ID in sessionStorage so returns page can pick it up
+            sessionStorage.setItem('returnSaleId', saleId);
+            console.log('Stored in sessionStorage:', sessionStorage.getItem('returnSaleId'));
+            window.location.href = 'returns.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup event listeners
+            document.getElementById('search-input').addEventListener('input', function() {
+                currentPage = 1;
+                renderSales();
+            });
+
+            loadUserInfo();
+            loadSales();
+        });
+    </script>
+
+    <style>
+        code {
+            background: var(--bg-secondary);
+            padding: 0.125rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+
+        .payment-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+
+        .text-capitalize {
+            text-transform: capitalize;
+        }
+
+        .table-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .pagination-info {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .page-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-ellipsis {
+            display: flex;
+            align-items: center;
+            padding: 0 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Sale Detail Styles */
+        .sale-detail {
+            padding: 1rem 0;
+        }
+
+        .sale-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sale-header h2 {
+            margin-bottom: 0.25rem;
+        }
+
+        .customer-name {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+
+        .sale-items {
+            margin-bottom: 1.5rem;
+        }
+
+        .sale-items .table {
+            margin-bottom: 0;
+        }
+
+        .sale-totals {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+        }
+
+        .sale-totals .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+        .sale-totals .discount {
+            color: #10B981;
+        }
+
+        .sale-totals .grand-total {
+            border-top: 1px solid var(--border-color);
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .sale-totals .grand-total span:last-child {
+            color: var(--primary);
+        }
+
+        .sale-payment {
+            text-align: center;
+        }
+
+        .payment-method-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .payment-method-large i {
+            font-size: 1.25rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .btn-outline-primary {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            color: white;
+            border: none;
+        }
+
+        .btn-warning:hover {
+            background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+        }
+
+        @media (max-width: 768px) {
+            .table-footer {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</body>
+</html>

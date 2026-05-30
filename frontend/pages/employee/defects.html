@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Defects - Branch Shop Management</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../../js/theme.js"></script>
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="sidebar-brand">
+                <i class="fas fa-store"></i>
+                <span>BranchShop</span>
+            </a>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pos.html" class="nav-link">
+                    <i class="fas fa-cash-register"></i>
+                    <span>Point of Sale</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="inventory.html" class="nav-link">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="defects.html" class="nav-link active">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Report Defect</span>
+                </a>
+                <a href="sales-history.html" class="nav-link">
+                    <i class="fas fa-receipt"></i>
+                    <span>My Sales</span>
+                </a>
+                <a href="returns.html" class="nav-link">
+                    <i class="fas fa-undo-alt"></i>
+                    <span>Returns & Exchange</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">
+                    <span id="user-initial">E</span>
+                </div>
+                <div class="user-details">
+                    <div class="user-name" id="user-name">Employee</div>
+                    <div class="user-role" id="user-branch">Branch</div>
+                </div>
+                <button class="btn-icon btn-ghost" onclick="logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Defect Reporting</h1>
+            </div>
+            <div class="header-right">
+                <div class="branch-info">
+                    <i class="fas fa-store-alt"></i>
+                    <span id="current-branch">Loading...</span>
+                </div>
+                <button class="btn btn-primary" onclick="openReportModal()">
+                    <i class="fas fa-plus"></i> Report Defect
+                </button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content-body">
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Reports</h3>
+                            <p class="stat-value" id="stat-total">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Pending</h3>
+                            <p class="stat-value" id="stat-pending">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Approved</h3>
+                            <p class="stat-value" id="stat-approved">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Rejected</h3>
+                            <p class="stat-value" id="stat-rejected">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="filters-row">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="search-input" placeholder="Search reports...">
+                            </div>
+                            <div class="filter-group">
+                                <select id="type-filter" class="form-control">
+                                    <option value="">All Types</option>
+                                    <option value="damaged">Damaged</option>
+                                    <option value="expired">Expired</option>
+                                    <option value="defective">Defective</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <select id="status-filter" class="form-control">
+                                    <option value="">All Status</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="rejected">Rejected</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports List -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-clipboard-list"></i> My Defect Reports
+                        </h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Product</th>
+                                    <th>Type</th>
+                                    <th>Quantity</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="defects-table">
+                                <tr>
+                                    <td colspan="7" class="text-center">
+                                        <div class="loading-spinner">
+                                            <i class="fas fa-spinner fa-spin fa-2x"></i>
+                                            <p>Loading reports...</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    <!-- Report Defect Modal -->
+    <div class="modal" id="report-modal">
+        <div class="modal-overlay" onclick="closeReportModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Report Defect</h3>
+                <button class="modal-close" onclick="closeReportModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="report-form" onsubmit="submitReport(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="product-select">Product <span class="required">*</span></label>
+                        <select id="product-select" class="form-control" required>
+                            <option value="">Select a product</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="defect-type">Defect Type <span class="required">*</span></label>
+                            <select id="defect-type" class="form-control" required>
+                                <option value="">Select type</option>
+                                <option value="damaged">Damaged</option>
+                                <option value="expired">Expired</option>
+                                <option value="defective">Defective</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="defect-quantity">Quantity <span class="required">*</span></label>
+                            <input type="number" id="defect-quantity" class="form-control" min="1" required>
+                            <span class="form-hint" id="available-hint">Available: -</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="defect-reason">Reason / Description <span class="required">*</span></label>
+                        <textarea id="defect-reason" class="form-control" rows="3" placeholder="Describe the defect..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Evidence Photos</label>
+                        <div class="file-upload" id="photo-upload">
+                            <input type="file" id="defect-photos" accept="image/*" multiple hidden>
+                            <div class="upload-area" onclick="document.getElementById('defect-photos').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload photos</p>
+                                <span>or drag and drop</span>
+                            </div>
+                        </div>
+                        <div class="photo-preview" id="photo-preview"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeReportModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit Report
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Report Modal -->
+    <div class="modal" id="view-modal">
+        <div class="modal-overlay" onclick="closeViewModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Report Details</h3>
+                <button class="modal-close" onclick="closeViewModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="view-content">
+                <!-- Report details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeViewModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        // Check authentication
+        if (!checkAuth('employee')) {
+            // Will redirect
+        }
+
+        let defects = [];
+        let products = [];
+        let inventory = [];
+        let uploadedPhotos = [];
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Load user info
+        function loadUserInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                const branchName = user.branch?.name || 'No Branch';
+                
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-branch').textContent = branchName;
+                document.getElementById('current-branch').textContent = branchName;
+                
+                // Set user initial
+                const initial = user.name.charAt(0).toUpperCase();
+                document.getElementById('user-initial').textContent = initial;
+            }
+        }
+
+        // Load defects
+        async function loadDefects() {
+            try {
+                console.log('Loading defects...');
+                const response = await api.defects.getAll();
+                console.log('Defects response:', response);
+                
+                if (response && response.success) {
+                    defects = response.data || [];
+                    updateStats();
+                    renderDefects();
+                } else {
+                    defects = [];
+                    updateStats();
+                    renderDefects();
+                    showToast('No defect reports available', 'info');
+                }
+            } catch (error) {
+                console.error('Error loading defects:', error);
+                defects = [];
+                updateStats();
+                renderDefects();
+                showToast('Failed to load defect reports: ' + (error.message || 'Unknown error'), 'error');
+            }
+        }
+
+        // Load products for dropdown
+        async function loadProducts() {
+            try {
+                const response = await api.inventory.getAll();
+                if (response && response.success) {
+                    inventory = response.data || [];
+                    products = inventory.filter(i => i.product && i.quantity > 0).map(i => ({
+                        ...i.product,
+                        stock: i.quantity
+                    }));
+                    populateProductDropdown();
+                } else {
+                    inventory = [];
+                    products = [];
+                    populateProductDropdown();
+                }
+            } catch (error) {
+                console.error('Error loading products:', error);
+                inventory = [];
+                products = [];
+                populateProductDropdown();
+            }
+        }
+
+        // Populate product dropdown
+        function populateProductDropdown() {
+            const select = document.getElementById('product-select');
+            select.innerHTML = '<option value="">Select a product</option>' +
+                products.map(p => `<option value="${p._id}" data-stock="${p.stock}">${p.name} (${p.sku})</option>`).join('');
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('stat-total').textContent = defects.length;
+            document.getElementById('stat-pending').textContent = defects.filter(d => d.status === 'pending').length;
+            document.getElementById('stat-approved').textContent = defects.filter(d => d.status === 'approved').length;
+            document.getElementById('stat-rejected').textContent = defects.filter(d => d.status === 'rejected').length;
+        }
+
+        // Render defects table
+        function renderDefects() {
+            const search = document.getElementById('search-input').value.toLowerCase();
+            const type = document.getElementById('type-filter').value;
+            const status = document.getElementById('status-filter').value;
+
+            let filtered = defects.filter(d => {
+                const searchMatch = !search || 
+                    d.product?.name?.toLowerCase().includes(search) ||
+                    d.reason?.toLowerCase().includes(search);
+                const typeMatch = !type || d.type === type;
+                const statusMatch = !status || d.status === status;
+                return searchMatch && typeMatch && statusMatch;
+            });
+
+            const tbody = document.getElementById('defects-table');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            <div class="empty-state">
+                                <i class="fas fa-clipboard-list fa-3x mb-3" style="opacity: 0.5;"></i>
+                                <p>No defect reports found</p>
+                                <button class="btn btn-primary mt-3" onclick="openReportModal()">
+                                    <i class="fas fa-plus"></i> Report Defect
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(d => {
+                let statusClass = 'warning';
+                if (d.status === 'approved') statusClass = 'success';
+                if (d.status === 'rejected') statusClass = 'danger';
+
+                let typeIcon = 'fas fa-question-circle';
+                if (d.type === 'damaged') typeIcon = 'fas fa-hammer';
+                if (d.type === 'expired') typeIcon = 'fas fa-calendar-times';
+                if (d.type === 'defective') typeIcon = 'fas fa-bug';
+
+                return `
+                    <tr>
+                        <td>${formatDate(d.createdAt)}</td>
+                        <td>
+                            <strong>${d.product?.name || 'Unknown'}</strong>
+                            <br><span class="text-muted text-sm">${d.product?.sku || ''}</span>
+                        </td>
+                        <td>
+                            <span class="defect-type">
+                                <i class="${typeIcon}"></i> ${d.type}
+                            </span>
+                        </td>
+                        <td><strong>${d.quantity}</strong></td>
+                        <td class="truncate" style="max-width: 200px;" title="${d.reason}">${d.reason}</td>
+                        <td>
+                            <span class="badge badge-${statusClass}">${d.status}</span>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-ghost" onclick="viewReport('${d._id}')" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Open report modal
+        function openReportModal(productId = null) {
+            uploadedPhotos = [];
+            document.getElementById('report-form').reset();
+            document.getElementById('photo-preview').innerHTML = '';
+            document.getElementById('available-hint').textContent = 'Available: -';
+            
+            if (productId) {
+                document.getElementById('product-select').value = productId;
+                updateAvailableStock();
+            }
+            
+            document.getElementById('report-modal').classList.add('open');
+        }
+
+        // Close report modal
+        function closeReportModal() {
+            document.getElementById('report-modal').classList.remove('open');
+        }
+
+        // Update available stock hint
+        function updateAvailableStock() {
+            const select = document.getElementById('product-select');
+            const option = select.options[select.selectedIndex];
+            const stock = option?.dataset?.stock || 0;
+            document.getElementById('available-hint').textContent = `Available: ${stock}`;
+            document.getElementById('defect-quantity').max = stock;
+        }
+
+        document.getElementById('product-select').addEventListener('change', updateAvailableStock);
+
+        // Handle photo upload
+        document.getElementById('defect-photos').addEventListener('change', function(e) {
+            const files = e.target.files;
+            for (let file of files) {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        uploadedPhotos.push(e.target.result);
+                        renderPhotoPreviews();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+        });
+
+        // Render photo previews
+        function renderPhotoPreviews() {
+            const container = document.getElementById('photo-preview');
+            container.innerHTML = uploadedPhotos.map((photo, index) => `
+                <div class="photo-item">
+                    <img src="${photo}" alt="Photo ${index + 1}">
+                    <button type="button" class="remove-photo" onclick="removePhoto(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Remove photo
+        function removePhoto(index) {
+            uploadedPhotos.splice(index, 1);
+            renderPhotoPreviews();
+        }
+
+        // Submit report
+        async function submitReport(e) {
+            e.preventDefault();
+
+            const productId = document.getElementById('product-select').value;
+            const type = document.getElementById('defect-type').value;
+            const quantity = parseInt(document.getElementById('defect-quantity').value);
+            const reason = document.getElementById('defect-reason').value;
+
+            if (!productId || !type || !quantity || !reason) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+            try {
+                const response = await api.defects.create({
+                    productId: productId,
+                    quantity,
+                    reason,
+                    description: `${type} - ${reason}`,
+                    images: uploadedPhotos
+                });
+
+                if (response.success) {
+                    showToast('Defect report submitted successfully', 'success');
+                    closeReportModal();
+                    loadDefects();
+                } else {
+                    showToast(response.error || 'Failed to submit report', 'error');
+                }
+            } catch (error) {
+                console.error('Error submitting report:', error);
+                showToast('Failed to submit report', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Report';
+            }
+        }
+
+        // View report details
+        function viewReport(defectId) {
+            const defect = defects.find(d => d._id === defectId);
+            if (!defect) return;
+
+            let statusClass = 'warning';
+            if (defect.status === 'approved') statusClass = 'success';
+            if (defect.status === 'rejected') statusClass = 'danger';
+
+            document.getElementById('view-content').innerHTML = `
+                <div class="report-detail">
+                    <div class="report-header">
+                        <div>
+                            <h2>${defect.product?.name || 'Unknown Product'}</h2>
+                            <p class="text-muted">${defect.product?.sku || ''}</p>
+                        </div>
+                        <span class="badge badge-${statusClass} badge-lg">${defect.status}</span>
+                    </div>
+
+                    <div class="report-grid">
+                        <div class="report-item">
+                            <label>Defect Type</label>
+                            <span class="text-capitalize">${defect.type}</span>
+                        </div>
+                        <div class="report-item">
+                            <label>Quantity</label>
+                            <span>${defect.quantity}</span>
+                        </div>
+                        <div class="report-item">
+                            <label>Reported On</label>
+                            <span>${formatDateTime(defect.createdAt)}</span>
+                        </div>
+                        <div class="report-item">
+                            <label>Last Updated</label>
+                            <span>${formatDateTime(defect.updatedAt)}</span>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <label>Reason / Description</label>
+                        <p>${defect.reason}</p>
+                    </div>
+
+                    ${defect.photos && defect.photos.length > 0 ? `
+                        <div class="report-section">
+                            <label>Evidence Photos</label>
+                            <div class="report-photos">
+                                ${defect.photos.map(photo => `
+                                    <img src="${photo}" alt="Defect evidence" onclick="window.open('${photo}', '_blank')">
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${defect.status !== 'pending' ? `
+                        <div class="report-section">
+                            <label>Admin Notes</label>
+                            <p>${defect.adminNotes || 'No notes provided'}</p>
+                            ${defect.reviewedBy ? `
+                                <p class="text-muted text-sm mt-2">Reviewed by: ${defect.reviewedBy.name}</p>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            document.getElementById('view-modal').classList.add('open');
+        }
+
+        // Close view modal
+        function closeViewModal() {
+            document.getElementById('view-modal').classList.remove('open');
+        }
+
+        // Check for product parameter in URL
+        async function checkUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get('product');
+            if (productId) {
+                // Wait for products to load first
+                let attempts = 0;
+                const waitForProducts = setInterval(() => {
+                    attempts++;
+                    if (products.length > 0 || attempts > 20) {
+                        clearInterval(waitForProducts);
+                        openReportModal(productId);
+                        // Clear the URL parameter
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                    }
+                }, 100);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup event listeners
+            document.getElementById('search-input').addEventListener('input', renderDefects);
+            document.getElementById('type-filter').addEventListener('change', renderDefects);
+            document.getElementById('status-filter').addEventListener('change', renderDefects);
+
+            loadUserInfo();
+            loadDefects();
+            loadProducts();
+            checkUrlParams();
+        });
+    </script>
+
+    <style>
+        .defect-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: capitalize;
+        }
+
+        .truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-upload {
+            margin-top: 0.5rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 2rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area p {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .upload-area span {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .photo-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .photo-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-photo {
+            position: absolute;
+            top: 0.25rem;
+            right: 0.25rem;
+            width: 24px;
+            height: 24px;
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .report-detail {
+            padding: 1rem 0;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .report-header h2 {
+            margin-bottom: 0.25rem;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .report-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .report-item label, .report-section label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .report-section {
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 1rem;
+        }
+
+        .report-section label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-photos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .report-photos img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .report-photos img:hover {
+            transform: scale(1.05);
+        }
+
+        .text-capitalize {
+            text-transform: capitalize;
+        }
+
+        .form-hint {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .required {
+            color: #EF4444;
+        }
+
+        @media (max-width: 768px) {
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "694bcbebbe82b433f793ecbf",
+    "user": "6949247febf5089c26c1756d",
+    "branch": "694978eb79e6c248ec7956b4",
+    "action": "INVENTORY_ADJUST",
+    "entityId": "694978ed79e6c248ec7956f8",
+    "details": {
+      "product": "694978ec79e6c248ec7956bd",
+      "oldQuantity": 34,
+      "newQuantity": 40,
+      "adjustment": 6,
+      "reason": "inventory_count",
+      "notes": ""
+    },
+    "createdAt": "2025-12-24T11:18:03.609Z",
+    "updatedAt": "2025-12-24T11:18:03.609Z",
+    "__v": 0
+  },
+  {
+    "_id": "694be3645b1ca904b2f94d6a",
+    "user": "6949247febf5089c26c1756d",
+    "branch": "694978eb79e6c248ec7956b5",
+    "action": "INVENTORY_ADJUST",
+    "entityId": "694be2ed71955d408b182eb3",
+    "details": {
+      "product": "694be1d67b7c06f58ab61139",
+      "oldQuantity": 0,
+      "newQuantity": 50,
+      "adjustment": 50,
+      "reason": "inventory_count",
+      "notes": ""
+    },
+    "createdAt": "2025-12-24T12:58:12.281Z",
+    "updatedAt": "2025-12-24T12:58:12.281Z",
+    "__v": 0
+  }
+]

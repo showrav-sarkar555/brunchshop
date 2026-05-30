@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Branch Shop Management</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../../js/theme.js"></script>
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="sidebar-brand">
+                <i class="fas fa-store"></i>
+                <span>BranchShop</span>
+            </a>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Management</div>
+                <a href="branches.html" class="nav-link">
+                    <i class="fas fa-store-alt"></i>
+                    <span>Branches</span>
+                </a>
+                <a href="products.html" class="nav-link">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </a>
+                <a href="inventory.html" class="nav-link">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="stock-transfers.html" class="nav-link">
+                    <i class="fas fa-truck"></i>
+                    <span>Stock Transfers</span>
+                </a>
+                <a href="employees.html" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Employees</span>
+                </a>
+                <a href="customers.html" class="nav-link">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="offers.html" class="nav-link">
+                    <i class="fas fa-tags"></i>
+                    <span>Offers</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="sales.html" class="nav-link">
+                    <i class="fas fa-receipt"></i>
+                    <span>Sales</span>
+                </a>
+                <a href="defects.html" class="nav-link">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Defect Reports</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Analytics</div>
+                <a href="reports.html" class="nav-link active">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">
+                    <span id="user-initial">A</span>
+                </div>
+                <div class="user-details">
+                    <div class="user-name" id="user-name">Admin User</div>
+                    <div class="user-role" id="user-role">Administrator</div>
+                </div>
+                <button class="btn-icon btn-ghost" onclick="logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Reports & Analytics</h1>
+            </div>
+            <div class="header-right">
+                <select id="period-filter" class="form-control" onchange="loadReports()" style="width: 180px;">
+                    <option value="7">Last 7 Days</option>
+                    <option value="30" selected>Last 30 Days</option>
+                    <option value="90">Last 90 Days</option>
+                    <option value="365">Last Year</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Summary Stats -->
+            <div class="stats-grid stats-grid-4 mb-4">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-trend up" id="revenue-trend">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>0%</span>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="total-revenue">?0</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon success">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="total-sales">0</div>
+                    <div class="stat-label">Total Sales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="avg-margin">0%</div>
+                    <div class="stat-label">Avg. Profit Margin</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon info">
+                            <i class="fas fa-shopping-basket"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="avg-order">?0</div>
+                    <div class="stat-label">Avg. Order Value</div>
+                </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div class="grid-2 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-chart-line"></i>
+                            Revenue Trend
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="revenue-chart" height="250"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-chart-pie"></i>
+                            Sales by Branch
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="branch-chart" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row 2 -->
+            <div class="grid-2 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-trophy"></i>
+                            Top Selling Products
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="products-chart" height="250"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-tags"></i>
+                            Sales by Category
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="category-chart" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Branch Comparison Table -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-store-alt"></i>
+                        Branch Performance Comparison
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Branch</th>
+                                    <th>Revenue</th>
+                                    <th>Sales Count</th>
+                                    <th>Avg. Order</th>
+                                    <th>Items Sold</th>
+                                    <th>Performance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="branch-comparison">
+                                <tr>
+                                    <td colspan="6" class="text-center">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Products Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-trophy"></i>
+                        Top 10 Products
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Units Sold</th>
+                                    <th>Revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-products">
+                                <tr>
+                                    <td colspan="5" class="text-center">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        // Check authentication
+        if (!checkAuth('admin')) {
+            // Will redirect
+        }
+
+        let revenueChart, branchChart, productsChart, categoryChart;
+
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Load user info
+        function loadUserInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-role').textContent = user.role;
+                document.getElementById('user-initial').textContent = user.name.charAt(0).toUpperCase();
+                
+                if (user.avatar) {
+                    document.getElementById('user-avatar').innerHTML = 
+                        `<img src="${user.avatar}" alt="${user.name}">`;
+                }
+            }
+        }
+
+        // Initialize charts
+        function initCharts() {
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            };
+
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenue-chart').getContext('2d');
+            revenueChart = new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [],
+                        borderColor: '#6366F1',
+                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    ...chartOptions,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: value => '$' + value.toLocaleString()
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Branch Chart
+            const branchCtx = document.getElementById('branch-chart').getContext('2d');
+            branchChart = new Chart(branchCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        data: [],
+                        backgroundColor: [
+                            '#6366F1', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6',
+                            '#06B6D4', '#EC4899', '#14B8A6', '#F97316', '#84CC16'
+                        ]
+                    }]
+                },
+                options: chartOptions
+            });
+
+            // Products Chart
+            const productsCtx = document.getElementById('products-chart').getContext('2d');
+            productsChart = new Chart(productsCtx, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Units Sold',
+                        data: [],
+                        backgroundColor: '#6366F1'
+                    }]
+                },
+                options: {
+                    ...chartOptions,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { beginAtZero: true }
+                    }
+                }
+            });
+
+            // Category Chart
+            const categoryCtx = document.getElementById('category-chart').getContext('2d');
+            categoryChart = new Chart(categoryCtx, {
+                type: 'pie',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        data: [],
+                        backgroundColor: [
+                            '#6366F1', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6',
+                            '#06B6D4', '#EC4899', '#14B8A6', '#F97316', '#84CC16'
+                        ]
+                    }]
+                },
+                options: chartOptions
+            });
+        }
+
+        // Load reports
+        async function loadReports() {
+            const days = parseInt(document.getElementById('period-filter').value);
+            const endDate = new Date();
+            const startDate = new Date(endDate.getTime() - days * 24 * 60 * 60 * 1000);
+
+            try {
+                // Load dashboard data
+                const dashboardResponse = await api.reports.getDashboard();
+                if (dashboardResponse.success) {
+                    const data = dashboardResponse.data;
+                    document.getElementById('total-revenue').textContent = formatCurrency(data.thisMonth.revenue);
+                    document.getElementById('total-sales').textContent = data.thisMonth.sales;
+                    
+                    const growth = data.thisMonth.growth;
+                    const trendEl = document.getElementById('revenue-trend');
+                    if (growth >= 0) {
+                        trendEl.className = 'stat-trend up';
+                        trendEl.innerHTML = `<i class="fas fa-arrow-up"></i><span>${growth}%</span>`;
+                    } else {
+                        trendEl.className = 'stat-trend down';
+                        trendEl.innerHTML = `<i class="fas fa-arrow-down"></i><span>${Math.abs(growth)}%</span>`;
+                    }
+                }
+
+                // Load sales report
+                const salesResponse = await api.reports.getSales({
+                    startDate: startDate.toISOString(),
+                    endDate: endDate.toISOString(),
+                    groupBy: days <= 30 ? 'day' : 'week'
+                });
+                
+                if (salesResponse.success) {
+                    const { summary, timeline } = salesResponse.data;
+                    
+                    // Update revenue chart
+                    revenueChart.data.labels = timeline.map(d => d.date);
+                    revenueChart.data.datasets[0].data = timeline.map(d => d.revenue);
+                    revenueChart.update();
+
+                    // Calculate totals from summary
+                    const avgOrder = summary.totalSales > 0 ? summary.totalRevenue / summary.totalSales : 0;
+                    
+                    document.getElementById('avg-order').textContent = formatCurrency(avgOrder);
+                    document.getElementById('avg-margin').textContent = '25%'; // Placeholder
+                }
+
+                // Load branch comparison
+                const branchResponse = await api.reports.getBranchComparison({
+                    startDate: startDate.toISOString(),
+                    endDate: endDate.toISOString()
+                });
+                
+                if (branchResponse.success) {
+                    const data = branchResponse.data;
+                    
+                    // Update branch chart
+                    branchChart.data.labels = data.map(d => d.branchName);
+                    branchChart.data.datasets[0].data = data.map(d => d.revenue);
+                    branchChart.update();
+
+                    // Update branch comparison table
+                    const maxRevenue = Math.max(...data.map(d => d.revenue));
+                    document.getElementById('branch-comparison').innerHTML = data.map(branch => {
+                        const performance = maxRevenue > 0 ? (branch.revenue / maxRevenue * 100) : 0;
+                        return `
+                            <tr>
+                                <td>
+                                    <strong>${branch.branchName}</strong>
+                                    <small class="d-block text-muted">${branch.branchCode}</small>
+                                </td>
+                                <td><strong>${formatCurrency(branch.revenue)}</strong></td>
+                                <td>${branch.sales}</td>
+                                <td>${formatCurrency(branch.avgOrder)}</td>
+                                <td>${branch.itemsSold}</td>
+                                <td>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" style="width: ${performance}%"></div>
+                                        <span>${performance.toFixed(0)}%</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('') || '<tr><td colspan="6" class="text-center text-muted">No data available</td></tr>';
+                }
+
+                // Load top products
+                const productsResponse = await api.reports.getTopProducts({ limit: 10 });
+                if (productsResponse.success) {
+                    const data = productsResponse.data;
+                    
+                    // Update products chart (top 5)
+                    productsChart.data.labels = data.slice(0, 5).map(d => d.productName);
+                    productsChart.data.datasets[0].data = data.slice(0, 5).map(d => d.totalQuantity);
+                    productsChart.update();
+
+                    // Update top products table
+                    document.getElementById('top-products').innerHTML = data.map((product, index) => `
+                        <tr>
+                            <td><span class="rank-badge">${index + 1}</span></td>
+                            <td>
+                                <strong>${product.productName}</strong>
+                                <small class="d-block text-muted">${product.sku}</small>
+                            </td>
+                            <td><span class="badge badge-info">${product.category}</span></td>
+                            <td>${product.totalQuantity}</td>
+                            <td><strong>${formatCurrency(product.totalRevenue)}</strong></td>
+                        </tr>
+                    `).join('') || '<tr><td colspan="5" class="text-center text-muted">No data available</td></tr>';
+
+                    // Update category chart
+                    const categoryData = {};
+                    data.forEach(p => {
+                        categoryData[p.category] = (categoryData[p.category] || 0) + p.totalRevenue;
+                    });
+                    categoryChart.data.labels = Object.keys(categoryData);
+                    categoryChart.data.datasets[0].data = Object.values(categoryData);
+                    categoryChart.update();
+                }
+
+            } catch (error) {
+                console.error('Error loading reports:', error);
+                showToast('Failed to load reports', 'error');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserInfo();
+            initCharts();
+            loadReports();
+        });
+    </script>
+
+    <style>
+        .stats-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .stat-trend.up {
+            color: #10B981;
+        }
+
+        .stat-trend.down {
+            color: #EF4444;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .card-body canvas {
+            max-height: 250px;
+        }
+
+        .progress-bar-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .progress-bar-container .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .progress-bar-container span {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            min-width: 40px;
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-info {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+
+        @media (max-width: 992px) {
+            .stats-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

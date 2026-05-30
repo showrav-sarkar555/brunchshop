@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Returns & Exchange - Branch Shop</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../../js/theme.js"></script>
+    <style>
+        /* Payment Method Styles for Exchange */
+        .payment-method-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .payment-method-options label {
+            flex: 1;
+            cursor: pointer;
+        }
+        .payment-method-options input[type="radio"] {
+            display: none;
+        }
+        .payment-method-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+        .payment-method-card i {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #666;
+        }
+        .payment-method-card span {
+            font-weight: 500;
+            color: #333;
+        }
+        .payment-method-options input[type="radio"]:checked + .payment-method-card {
+            border-color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.05);
+        }
+        .payment-method-options input[type="radio"]:checked + .payment-method-card i {
+            color: var(--primary-color);
+        }
+
+        /* Card Payment Section */
+        .card-payment-form {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            margin: 15px 0;
+        }
+        .card-types {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .card-type-option {
+            flex: 1;
+            cursor: pointer;
+        }
+        .card-type-option input[type="radio"] {
+            display: none;
+        }
+        .card-type-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        .card-type-btn img {
+            height: 20px;
+        }
+        .card-type-btn span {
+            color: #fff;
+            font-size: 12px;
+        }
+        .card-type-option input[type="radio"]:checked + .card-type-btn {
+            border-color: #4cd964;
+            background: rgba(76, 217, 100, 0.2);
+        }
+        .card-payment-form .form-group {
+            margin-bottom: 12px;
+        }
+        .card-payment-form label {
+            color: rgba(255,255,255,0.7);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .card-payment-form input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 12px;
+            border-radius: 6px;
+            width: 100%;
+        }
+        .card-payment-form input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        .card-payment-form input:focus {
+            outline: none;
+            border-color: #4cd964;
+        }
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .demo-card-info {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 10px;
+        }
+        .demo-card-info i {
+            color: #ffc107;
+            margin-right: 5px;
+        }
+        .demo-numbers {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+        .demo-number {
+            background: rgba(255,255,255,0.15);
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            cursor: pointer;
+            font-size: 10px;
+        }
+        .demo-number:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Mobile Payment Section */
+        .mobile-payment-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .mobile-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .mobile-options label {
+            flex: 1;
+            cursor: pointer;
+        }
+        .mobile-options input[type="radio"] {
+            display: none;
+        }
+        .mobile-option-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+        .mobile-logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            margin-bottom: 5px;
+            border-radius: 8px;
+        }
+        .mobile-name {
+            font-weight: 600;
+            font-size: 12px;
+            color: #333;
+        }
+        .mobile-option-card.bkash { border-color: #e2136e; }
+        .mobile-option-card.rocket { border-color: #8e24aa; }
+        .mobile-option-card.nagad { border-color: #f97316; }
+        .mobile-options input[type="radio"]:checked + .mobile-option-card {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .mobile-options input[type="radio"]:checked + .mobile-option-card.bkash {
+            background: linear-gradient(135deg, #e2136e, #f06292);
+        }
+        .mobile-options input[type="radio"]:checked + .mobile-option-card.rocket {
+            background: linear-gradient(135deg, #8e24aa, #ba68c8);
+        }
+        .mobile-options input[type="radio"]:checked + .mobile-option-card.nagad {
+            background: linear-gradient(135deg, #f97316, #fb923c);
+        }
+        .mobile-options input[type="radio"]:checked + .mobile-option-card .mobile-name {
+            color: #fff;
+        }
+        
+        .mobile-instructions {
+            background: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .mobile-instructions h4 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+        }
+        .merchant-number-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0f0f0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: monospace;
+            letter-spacing: 1px;
+            margin: 8px 0;
+        }
+        .pending-notice {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+        .pending-notice i {
+            font-size: 16px;
+        }
+
+        /* Cash Payment Section */
+        .cash-payment-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .cash-payment-section .form-group {
+            margin-bottom: 10px;
+        }
+        .change-display {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-store"></i> Branch Shop</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pos.html" class="nav-link">
+                    <i class="fas fa-cash-register"></i>
+                    <span>Point of Sale</span>
+                </a>
+                <a href="sales-history.html" class="nav-link">
+                    <i class="fas fa-history"></i>
+                    <span>Sales History</span>
+                </a>
+                <a href="returns.html" class="nav-link active">
+                    <i class="fas fa-undo-alt"></i>
+                    <span>Returns & Exchange</span>
+                </a>
+                <a href="inventory.html" class="nav-link">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="defects.html" class="nav-link">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Report Defects</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-right">
+                    <span class="branch-badge" id="branch-name">Loading...</span>
+                    <span class="user-name" id="user-name">Loading...</span>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <h1><i class="fas fa-undo-alt"></i> Returns & Exchange</h1>
+                    <p class="text-muted">Process product returns and exchanges within 3-day window</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid-4">
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value" id="pending-returns">0</span>
+                            <span class="stat-label">Pending</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon info">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value" id="approved-returns">0</span>
+                            <span class="stat-label">Approved</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value" id="completed-returns">0</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon danger">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value" id="total-refunds">?0</span>
+                            <span class="stat-label">Total Refunds</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Sale Section -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3><i class="fas fa-search"></i> Find Sale for Return/Exchange</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="search-section">
+                            <div class="input-group">
+                                <span class="input-icon"><i class="fas fa-receipt"></i></span>
+                                <input type="text" id="invoice-search" class="form-control" 
+                                       placeholder="Enter Invoice Number (e.g., INV-20251223-0001)">
+                                <button class="btn btn-primary" onclick="searchSale()">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search Results -->
+                        <div id="search-results" class="search-results" style="display: none;">
+                            <h4>Search Results</h4>
+                            <div id="results-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sale Details & Eligibility -->
+                <div id="sale-details-section" class="card mb-4" style="display: none;">
+                    <div class="card-header">
+                        <h3><i class="fas fa-file-invoice"></i> Sale Details</h3>
+                        <div id="eligibility-badge"></div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Countdown Timer -->
+                        <div id="countdown-container" class="countdown-container">
+                            <div class="countdown-header">
+                                <i class="fas fa-hourglass-half"></i>
+                                <span>Return Window Remaining</span>
+                            </div>
+                            <div class="countdown-timer">
+                                <div class="time-block">
+                                    <span id="days" class="time-value">0</span>
+                                    <span class="time-label">Days</span>
+                                </div>
+                                <div class="time-separator">:</div>
+                                <div class="time-block">
+                                    <span id="hours" class="time-value">00</span>
+                                    <span class="time-label">Hours</span>
+                                </div>
+                                <div class="time-separator">:</div>
+                                <div class="time-block">
+                                    <span id="minutes" class="time-value">00</span>
+                                    <span class="time-label">Minutes</span>
+                                </div>
+                                <div class="time-separator">:</div>
+                                <div class="time-block">
+                                    <span id="seconds" class="time-value">00</span>
+                                    <span class="time-label">Seconds</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sale Info -->
+                        <div class="sale-info-grid">
+                            <div class="info-item">
+                                <label>Invoice #</label>
+                                <span id="sale-invoice">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Date</label>
+                                <span id="sale-date">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Customer</label>
+                                <span id="sale-customer">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Payment Method</label>
+                                <span id="sale-payment">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Items Table -->
+                        <h4 class="mt-4">Items in Sale</h4>
+                        <table class="table" id="sale-items-table">
+                            <thead>
+                                <tr>
+                                    <th>Select</th>
+                                    <th>Product</th>
+                                    <th>Qty Purchased</th>
+                                    <th>Return Qty</th>
+                                    <th>Unit Price</th>
+                                    <th>Reason</th>
+                                    <th>Condition</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sale-items-body">
+                            </tbody>
+                        </table>
+
+                        <!-- Return Form -->
+                        <div id="return-form" class="return-form" style="display: none;">
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label>Return Type *</label>
+                                    <select id="return-type" class="form-control" onchange="updateReturnType()">
+                                        <option value="return">Refund</option>
+                                        <option value="exchange">Exchange</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" id="refund-method-group">
+                                    <label>Refund Method</label>
+                                    <select id="refund-method" class="form-control">
+                                        <option value="original_method">Original Payment Method</option>
+                                        <option value="cash">Cash</option>
+                                        <option value="store_credit">Store Credit</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Exchange Products Section -->
+                            <div id="exchange-section" class="exchange-section" style="display: none;">
+                                <h4><i class="fas fa-exchange-alt"></i> Select Products for Exchange</h4>
+                                <div class="exchange-search">
+                                    <div class="search-autocomplete">
+                                        <input type="text" id="exchange-product-search" class="form-control" 
+                                               placeholder="Start typing to search products..."
+                                               oninput="onExchangeSearchInput(this.value)"
+                                               autocomplete="off">
+                                        <div id="exchange-suggestions" class="suggestions-dropdown" style="display: none;"></div>
+                                    </div>
+                                </div>
+                                <div id="exchange-search-results" class="exchange-results" style="display: none;"></div>
+                                
+                                <div id="exchange-cart" class="exchange-cart" style="display: none;">
+                                    <h5>Products to Receive:</h5>
+                                    <div id="exchange-cart-items"></div>
+                                    <div class="exchange-total">
+                                        <span>New Products Total:</span>
+                                        <span id="exchange-total-amount">৳0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Notes</label>
+                                <textarea id="return-notes" class="form-control" rows="2" 
+                                          placeholder="Additional notes about the return..."></textarea>
+                            </div>
+
+                            <div class="return-summary">
+                                <div class="summary-row">
+                                    <span>Items to Return:</span>
+                                    <span id="return-items-count">0</span>
+                                </div>
+                                <div class="summary-row" id="return-value-row">
+                                    <span>Return Value:</span>
+                                    <span id="refund-amount">৳0.00</span>
+                                </div>
+                                <div class="summary-row" id="exchange-value-row" style="display: none;">
+                                    <span>Exchange Products Value:</span>
+                                    <span id="exchange-value">৳0.00</span>
+                                </div>
+                                <div class="summary-row total" id="difference-row" style="display: none;">
+                                    <span id="difference-label">Difference:</span>
+                                    <span id="difference-amount">৳0.00</span>
+                                </div>
+                            </div>
+
+                            <!-- Payment/Refund Options for Exchange -->
+                            <div id="exchange-payment-section" class="exchange-payment-section" style="display: none;">
+                                <!-- Extra Payment Required -->
+                                <div id="extra-payment-options" style="display: none;">
+                                    <h5><i class="fas fa-credit-card"></i> Customer Payment Required</h5>
+                                    <p class="payment-info">Customer needs to pay <strong id="extra-payment-amount">৳0.00</strong> extra</p>
+                                    
+                                    <!-- Payment Method Selection -->
+                                    <div class="payment-method-options">
+                                        <label>
+                                            <input type="radio" name="extra-payment-method" value="cash" checked onchange="showExtraPaymentDetails('cash')">
+                                            <div class="payment-method-card">
+                                                <i class="fas fa-money-bill-wave"></i>
+                                                <span>Cash</span>
+                                            </div>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="extra-payment-method" value="card" onchange="showExtraPaymentDetails('card')">
+                                            <div class="payment-method-card">
+                                                <i class="fas fa-credit-card"></i>
+                                                <span>Card</span>
+                                            </div>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="extra-payment-method" value="mobile" onchange="showExtraPaymentDetails('mobile')">
+                                            <div class="payment-method-card">
+                                                <i class="fas fa-mobile-alt"></i>
+                                                <span>Mobile</span>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <!-- Cash Payment Details -->
+                                    <div id="extra-cash-section" class="cash-payment-section">
+                                        <div class="form-group">
+                                            <label for="extra-cash-received">Cash Received</label>
+                                            <input type="number" id="extra-cash-received" class="form-control" placeholder="Enter amount" oninput="calculateExtraChange()">
+                                        </div>
+                                        <div id="extra-change-display" class="change-display" style="display: none;">
+                                            <span>Change:</span>
+                                            <span id="extra-change-amount">৳0.00</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Card Payment Details -->
+                                    <div id="extra-card-section" class="card-payment-form" style="display: none;">
+                                        <div class="form-group">
+                                            <label>Card Type</label>
+                                            <div class="card-types">
+                                                <label class="card-type-option">
+                                                    <input type="radio" name="extra-card-type" value="visa" checked>
+                                                    <span class="card-type-btn">
+                                                        <img src="https://img.icons8.com/color/48/visa.png" alt="Visa">
+                                                        <span>Visa</span>
+                                                    </span>
+                                                </label>
+                                                <label class="card-type-option">
+                                                    <input type="radio" name="extra-card-type" value="mastercard">
+                                                    <span class="card-type-btn">
+                                                        <img src="https://img.icons8.com/color/48/mastercard.png" alt="MC">
+                                                        <span>MC</span>
+                                                    </span>
+                                                </label>
+                                                <label class="card-type-option">
+                                                    <input type="radio" name="extra-card-type" value="amex">
+                                                    <span class="card-type-btn">
+                                                        <img src="https://img.icons8.com/color/48/amex.png" alt="Amex">
+                                                        <span>Amex</span>
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Card Number</label>
+                                            <input type="text" id="extra-card-number" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatExtraCardNumber(this)">
+                                        </div>
+                                        <div class="card-row">
+                                            <div class="form-group">
+                                                <label>Expiry</label>
+                                                <input type="text" id="extra-card-expiry" placeholder="MM/YY" maxlength="5" oninput="formatExtraExpiry(this)">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>CVV</label>
+                                                <input type="text" id="extra-card-cvv" placeholder="123" maxlength="4">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Card Holder</label>
+                                            <input type="text" id="extra-card-holder" placeholder="JOHN DOE">
+                                        </div>
+                                        <div class="demo-card-info">
+                                            <i class="fas fa-info-circle"></i> Demo cards:
+                                            <div class="demo-numbers">
+                                                <span class="demo-number" onclick="useExtraDemoCard('4111 1111 1111 1111')">4111...1111 (Visa)</span>
+                                                <span class="demo-number" onclick="useExtraDemoCard('5500 0000 0000 0004')">5500...0004 (MC)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Mobile Payment Details -->
+                                    <div id="extra-mobile-section" class="mobile-payment-section" style="display: none;">
+                                        <p class="text-muted mb-2">Select provider:</p>
+                                        <div class="mobile-options">
+                                            <label>
+                                                <input type="radio" name="extra-mobile-provider" value="bkash" checked onchange="updateExtraMobileInstructions('bkash')">
+                                                <div class="mobile-option-card bkash">
+                                                    <img src="https://www.logo.wine/a/logo/BKash/BKash-Icon-Logo.wine.svg" alt="bKash" class="mobile-logo">
+                                                    <span class="mobile-name">bKash</span>
+                                                </div>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="extra-mobile-provider" value="rocket" onchange="updateExtraMobileInstructions('rocket')">
+                                                <div class="mobile-option-card rocket">
+                                                    <img src="https://images.seeklogo.com/logo-png/31/1/dutch-bangla-rocket-logo-png_seeklogo-317692.png" alt="Rocket" class="mobile-logo">
+                                                    <span class="mobile-name">Rocket</span>
+                                                </div>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="extra-mobile-provider" value="nagad" onchange="updateExtraMobileInstructions('nagad')">
+                                                <div class="mobile-option-card nagad">
+                                                    <img src="https://download.logo.wine/logo/Nagad/Nagad-Logo.wine.png" alt="Nagad" class="mobile-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span class="mobile-icon-fallback" style="display:none;width:40px;height:40px;background:#f97316;border-radius:8px;align-items:center;justify-content:center;color:#fff;font-size:20px;"><i class='fas fa-n'></i></span>
+                                                    <span class="mobile-name">Nagad</span>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="mobile-instructions">
+                                            <h4><i class="fas fa-mobile-alt"></i> Send via <span id="extra-provider-name">bKash</span></h4>
+                                            <p>Send <strong id="extra-mobile-amount">৳0.00</strong> to:</p>
+                                            <div class="merchant-number-box">
+                                                <span>01888296045</span>
+                                                <button class="btn btn-sm btn-ghost" onclick="copyExtraMerchantNumber()">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                            <div class="pending-notice">
+                                                <i class="fas fa-clock"></i>
+                                                <span>Payment will be <strong>PENDING</strong> until verified</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Refund Due to Customer -->
+                                <div id="refund-options" style="display: none;">
+                                    <h5><i class="fas fa-hand-holding-usd"></i> Refund Due to Customer</h5>
+                                    <p class="payment-info">Refund <strong id="refund-due-amount">৳0.00</strong> to customer</p>
+                                    <div class="payment-methods">
+                                        <label class="payment-option">
+                                            <input type="radio" name="refund-payment-method" value="cash" checked>
+                                            <span class="payment-btn"><i class="fas fa-money-bill-wave"></i> Cash</span>
+                                        </label>
+                                        <label class="payment-option">
+                                            <input type="radio" name="refund-payment-method" value="original">
+                                            <span class="payment-btn"><i class="fas fa-undo"></i> Original Method</span>
+                                        </label>
+                                        <label class="payment-option">
+                                            <input type="radio" name="refund-payment-method" value="store_credit">
+                                            <span class="payment-btn"><i class="fas fa-gift"></i> Store Credit</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="btn btn-secondary" onclick="cancelReturn()">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                                <button class="btn btn-primary" id="submit-btn" onclick="submitReturn()">
+                                    <i class="fas fa-check"></i> Process Return
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Expired Message -->
+                        <div id="expired-message" class="expired-message" style="display: none;">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <h3>Return Window Expired</h3>
+                            <p>This sale is no longer eligible for return or exchange. The 3-day return period has passed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Returns -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-history"></i> Recent Returns</h3>
+                        <div class="filter-group">
+                            <select id="status-filter" class="form-control" onchange="loadReturns()">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="completed">Completed</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Return #</th>
+                                        <th>Original Invoice</th>
+                                        <th>Type</th>
+                                        <th>Items</th>
+                                        <th>Refund</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="returns-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Return Details Modal -->
+    <div class="modal" id="return-modal">
+        <div class="modal-overlay" onclick="closeReturnModal()"></div>
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-alt"></i> Return Details</h2>
+                <button class="modal-close" onclick="closeReturnModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="return-modal-content">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="modal-footer" id="return-modal-footer">
+                <!-- Action buttons -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal with Receipt -->
+    <div class="modal" id="success-modal">
+        <div class="modal-overlay" onclick="closeSuccessModal()"></div>
+        <div class="modal-content modal-md">
+            <div class="modal-header success-header">
+                <h2><i class="fas fa-check-circle"></i> <span id="success-title">Transaction Complete</span></h2>
+                <button class="modal-close" onclick="closeSuccessModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="success-modal-content">
+                <!-- Success details will be populated dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeSuccessModal()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+                <button class="btn btn-primary" onclick="printReturnReceipt()">
+                    <i class="fas fa-print"></i> Print Receipt
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        let currentSale = null;
+        let eligibilityData = null;
+        let countdownInterval = null;
+        let allReturns = [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!checkAuth('employee')) {
+                return; // Will redirect to login
+            }
+            
+            loadUserInfo();
+            loadStats();
+            loadReturns();
+
+            // Enter key search for invoice
+            document.getElementById('invoice-search').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') searchSale();
+            });
+
+            // Enter key search for exchange products
+            document.getElementById('exchange-product-search').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') searchExchangeProducts();
+            });
+
+            // Check if coming from Sales History with a sale ID
+            const returnSaleId = sessionStorage.getItem('returnSaleId');
+            console.log('Checking for returnSaleId:', returnSaleId);
+            if (returnSaleId) {
+                sessionStorage.removeItem('returnSaleId'); // Clear it
+                console.log('Auto-loading sale:', returnSaleId);
+                // Small delay to ensure page is fully ready
+                setTimeout(() => {
+                    selectSale(returnSaleId);
+                }, 100);
+            }
+        });
+
+        function loadUserInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('branch-name').textContent = user.branch?.name || 'Branch';
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const response = await api.returns.getStats();
+                if (response.success) {
+                    document.getElementById('pending-returns').textContent = response.data.pending;
+                    document.getElementById('approved-returns').textContent = response.data.approved;
+                    document.getElementById('completed-returns').textContent = response.data.completed;
+                    document.getElementById('total-refunds').textContent = formatCurrency(response.data.totalRefunds);
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function searchSale() {
+            const invoiceNumber = document.getElementById('invoice-search').value.trim();
+            if (!invoiceNumber) {
+                showToast('Please enter an invoice number', 'error');
+                return;
+            }
+
+            try {
+                const response = await api.returns.searchSale(invoiceNumber);
+                if (response.success && response.data.length > 0) {
+                    displaySearchResults(response.data);
+                } else {
+                    showToast('No sales found with that invoice number', 'warning');
+                    document.getElementById('search-results').style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error searching sale:', error);
+                showToast('Error searching for sale', 'error');
+            }
+        }
+
+        function displaySearchResults(sales) {
+            const container = document.getElementById('search-results');
+            const list = document.getElementById('results-list');
+
+            list.innerHTML = sales.map(sale => `
+                <div class="sale-result-card ${sale.eligibility.isEligible ? 'eligible' : 'not-eligible'}" 
+                     onclick="selectSale('${sale._id}')">
+                    <div class="sale-result-header">
+                        <span class="invoice-number">${sale.invoiceNumber}</span>
+                        <span class="eligibility-tag ${sale.eligibility.isEligible ? 'tag-success' : 'tag-danger'}">
+                            ${sale.eligibility.isEligible ? '<i class="fas fa-check"></i> Eligible' : '<i class="fas fa-times"></i> Not Eligible'}
+                        </span>
+                    </div>
+                    <div class="sale-result-body">
+                        <div class="sale-info">
+                            <span><i class="fas fa-calendar"></i> ${formatDate(sale.createdAt)}</span>
+                            <span><i class="fas fa-user"></i> ${sale.customer?.name || 'Walk-in'}</span>
+                            <span><i class="fas fa-shopping-cart"></i> ${sale.items.length} items</span>
+                            <span><i class="fas fa-money-bill"></i> ${formatCurrency(sale.total)}</span>
+                        </div>
+                        ${sale.eligibility.isEligible ? `
+                            <div class="time-remaining-preview">
+                                <i class="fas fa-clock"></i> Time remaining: ${formatTimeRemaining(sale.eligibility.timeRemaining)}
+                            </div>
+                        ` : `
+                            <div class="expired-reason">
+                                ${sale.eligibility.hasExistingReturn ? 'Return already processed' : 'Return period expired'}
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `).join('');
+
+            container.style.display = 'block';
+        }
+
+        async function selectSale(saleId) {
+            console.log('selectSale called with:', saleId);
+            try {
+                showToast('Loading sale details...', 'info');
+                const response = await api.returns.checkEligibility(saleId);
+                console.log('checkEligibility response:', response);
+                if (response.success) {
+                    currentSale = response.data.sale;
+                    eligibilityData = response.data.eligibility;
+                    displaySaleDetails();
+                    showToast('Sale loaded successfully', 'success');
+                } else {
+                    showToast(response.message || 'Could not load sale', 'error');
+                }
+            } catch (error) {
+                console.error('Error checking eligibility:', error);
+                showToast('Error loading sale details: ' + (error.message || 'Unknown error'), 'error');
+            }
+        }
+
+        function displaySaleDetails() {
+            const section = document.getElementById('sale-details-section');
+            section.style.display = 'block';
+
+            // Update eligibility badge
+            const badge = document.getElementById('eligibility-badge');
+            if (eligibilityData.isEligible) {
+                badge.innerHTML = '<span class="badge badge-success"><i class="fas fa-check"></i> Eligible for Return</span>';
+                document.getElementById('countdown-container').style.display = 'block';
+                document.getElementById('return-form').style.display = 'block';
+                document.getElementById('expired-message').style.display = 'none';
+                startCountdown();
+            } else {
+                badge.innerHTML = '<span class="badge badge-danger"><i class="fas fa-times"></i> Not Eligible</span>';
+                document.getElementById('countdown-container').style.display = 'none';
+                document.getElementById('return-form').style.display = 'none';
+                document.getElementById('expired-message').style.display = 'block';
+                
+                if (eligibilityData.existingReturn) {
+                    document.querySelector('#expired-message p').textContent = 
+                        `A ${eligibilityData.existingReturn.type} has already been processed (${eligibilityData.existingReturn.returnNumber})`;
+                }
+            }
+
+            // Sale info
+            document.getElementById('sale-invoice').textContent = currentSale.invoiceNumber;
+            document.getElementById('sale-date').textContent = formatDateTime(currentSale.createdAt);
+            document.getElementById('sale-customer').textContent = currentSale.customer?.name || 'Walk-in Customer';
+            document.getElementById('sale-payment').textContent = currentSale.paymentMethod.toUpperCase();
+
+            // Populate items table
+            const tbody = document.getElementById('sale-items-body');
+            tbody.innerHTML = currentSale.items.map((item, index) => `
+                <tr>
+                    <td>
+                        <input type="checkbox" id="item-check-${index}" class="item-checkbox" 
+                               data-index="${index}" onchange="updateReturnSummary()"
+                               ${!eligibilityData.isEligible ? 'disabled' : ''}>
+                    </td>
+                    <td>
+                        <div class="product-info">
+                            <strong>${item.product.name}</strong>
+                            <small>${item.product.sku}</small>
+                        </div>
+                    </td>
+                    <td>${item.quantity}</td>
+                    <td>
+                        <input type="number" id="return-qty-${index}" class="form-control form-control-sm return-qty"
+                               min="1" max="${item.quantity}" value="${item.quantity}" style="width: 70px;"
+                               onchange="updateReturnSummary()" ${!eligibilityData.isEligible ? 'disabled' : ''}>
+                    </td>
+                    <td>${formatCurrency(item.unitPrice)}</td>
+                    <td>
+                        <select id="reason-${index}" class="form-control form-control-sm" ${!eligibilityData.isEligible ? 'disabled' : ''}>
+                            <option value="defective">Defective</option>
+                            <option value="wrong_item">Wrong Item</option>
+                            <option value="not_satisfied">Not Satisfied</option>
+                            <option value="damaged">Damaged</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select id="condition-${index}" class="form-control form-control-sm" ${!eligibilityData.isEligible ? 'disabled' : ''}>
+                            <option value="unopened">Unopened</option>
+                            <option value="opened_good">Opened - Good</option>
+                            <option value="opened_damaged">Opened - Damaged</option>
+                            <option value="defective">Defective</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Scroll to section
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function startCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            const eligibleUntil = new Date(eligibilityData.eligibleUntil);
+
+            function updateCountdown() {
+                const now = new Date();
+                const remaining = eligibleUntil - now;
+
+                if (remaining <= 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('days').textContent = '0';
+                    document.getElementById('hours').textContent = '00';
+                    document.getElementById('minutes').textContent = '00';
+                    document.getElementById('seconds').textContent = '00';
+                    
+                    // Refresh to show expired state
+                    eligibilityData.isEligible = false;
+                    displaySaleDetails();
+                    return;
+                }
+
+                const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+                // Change color based on time remaining
+                const container = document.querySelector('.countdown-timer');
+                if (remaining < 3600000) { // Less than 1 hour
+                    container.classList.add('urgent');
+                } else if (remaining < 86400000) { // Less than 1 day
+                    container.classList.add('warning');
+                }
+            }
+
+            updateCountdown();
+            countdownInterval = setInterval(updateCountdown, 1000);
+        }
+
+        function updateReturnSummary() {
+            const checkboxes = document.querySelectorAll('.item-checkbox:checked');
+            let totalRefund = 0;
+            let itemCount = 0;
+
+            checkboxes.forEach(checkbox => {
+                const index = checkbox.dataset.index;
+                const qty = parseInt(document.getElementById(`return-qty-${index}`).value) || 0;
+                const item = currentSale.items[index];
+                totalRefund += item.unitPrice * qty;
+                itemCount += qty;
+            });
+
+            document.getElementById('return-items-count').textContent = itemCount;
+            document.getElementById('refund-amount').textContent = formatCurrency(totalRefund);
+            
+            // Update exchange difference if in exchange mode
+            if (document.getElementById('return-type').value === 'exchange') {
+                calculateExchangeDifference();
+            }
+        }
+
+        // Exchange cart to hold selected products
+        let exchangeCart = [];
+
+        function updateReturnType() {
+            const type = document.getElementById('return-type').value;
+            const refundMethodGroup = document.getElementById('refund-method-group');
+            const exchangeSection = document.getElementById('exchange-section');
+            const exchangeValueRow = document.getElementById('exchange-value-row');
+            const differenceRow = document.getElementById('difference-row');
+            const returnValueRow = document.getElementById('return-value-row');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            if (type === 'exchange') {
+                refundMethodGroup.style.display = 'none';
+                exchangeSection.style.display = 'block';
+                exchangeValueRow.style.display = 'flex';
+                differenceRow.style.display = 'flex';
+                returnValueRow.querySelector('span').textContent = 'Return Value:';
+                submitBtn.innerHTML = '<i class="fas fa-exchange-alt"></i> Process Exchange';
+                calculateExchangeDifference();
+            } else {
+                refundMethodGroup.style.display = 'block';
+                exchangeSection.style.display = 'none';
+                exchangeValueRow.style.display = 'none';
+                differenceRow.style.display = 'none';
+                returnValueRow.querySelector('span').textContent = 'Refund Amount:';
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Process Return';
+                exchangeCart = [];
+                renderExchangeCart();
+            }
+        }
+
+        // Debounce timer for autocomplete
+        let searchDebounceTimer = null;
+
+        function onExchangeSearchInput(value) {
+            // Clear previous timer
+            if (searchDebounceTimer) {
+                clearTimeout(searchDebounceTimer);
+            }
+
+            const suggestionsContainer = document.getElementById('exchange-suggestions');
+
+            // Hide suggestions if input is too short
+            if (value.length < 2) {
+                suggestionsContainer.style.display = 'none';
+                return;
+            }
+
+            // Debounce - wait 300ms after user stops typing
+            searchDebounceTimer = setTimeout(async () => {
+                try {
+                    const response = await api.products.getAll({ search: value });
+                    if (response.success && response.data.length > 0) {
+                        displaySuggestions(response.data);
+                    } else {
+                        suggestionsContainer.innerHTML = '<div class="suggestion-item no-results">No products found</div>';
+                        suggestionsContainer.style.display = 'block';
+                    }
+                } catch (error) {
+                    console.error('Error fetching suggestions:', error);
+                    suggestionsContainer.style.display = 'none';
+                }
+            }, 300);
+        }
+
+        function displaySuggestions(products) {
+            const container = document.getElementById('exchange-suggestions');
+            container.innerHTML = products.slice(0, 8).map(product => `
+                <div class="suggestion-item" onclick="selectSuggestion('${product._id}', '${product.name.replace(/'/g, "\\'")}', ${product.price}, '${product.sku}')">
+                    <div class="suggestion-info">
+                        <span class="suggestion-name">${product.name}</span>
+                        <span class="suggestion-sku">${product.sku}</span>
+                    </div>
+                    <span class="suggestion-price">${formatCurrency(product.price)}</span>
+                </div>
+            `).join('');
+            container.style.display = 'block';
+        }
+
+        function selectSuggestion(productId, productName, price, sku) {
+            // Add to cart directly
+            addToExchangeCart(productId, productName, price, sku);
+            
+            // Clear search and hide suggestions
+            document.getElementById('exchange-product-search').value = '';
+            document.getElementById('exchange-suggestions').style.display = 'none';
+        }
+
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', function(e) {
+            const searchContainer = document.querySelector('.search-autocomplete');
+            const suggestions = document.getElementById('exchange-suggestions');
+            if (searchContainer && !searchContainer.contains(e.target)) {
+                suggestions.style.display = 'none';
+            }
+        });
+
+        async function searchExchangeProducts() {
+            const searchTerm = document.getElementById('exchange-product-search').value.trim();
+            if (!searchTerm) {
+                showToast('Enter a product name or SKU to search', 'warning');
+                return;
+            }
+
+            try {
+                const response = await api.products.getAll({ search: searchTerm });
+                if (response.success && response.data.length > 0) {
+                    displayExchangeSearchResults(response.data);
+                } else {
+                    showToast('No products found', 'warning');
+                    document.getElementById('exchange-search-results').style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error searching products:', error);
+                showToast('Error searching products', 'error');
+            }
+        }
+
+        function displayExchangeSearchResults(products) {
+            const container = document.getElementById('exchange-search-results');
+            container.innerHTML = products.map(product => `
+                <div class="exchange-product-card" onclick="addToExchangeCart('${product._id}', '${product.name.replace(/'/g, "\\'")}', ${product.price}, '${product.sku}')">
+                    <div class="product-info">
+                        <strong>${product.name}</strong>
+                        <small>${product.sku}</small>
+                    </div>
+                    <div class="product-price">${formatCurrency(product.price)}</div>
+                    <button class="btn btn-sm btn-success">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            `).join('');
+            container.style.display = 'block';
+        }
+
+        function addToExchangeCart(productId, productName, price, sku) {
+            // Check if already in cart
+            const existing = exchangeCart.find(item => item.productId === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                exchangeCart.push({
+                    productId,
+                    productName,
+                    price,
+                    sku,
+                    quantity: 1
+                });
+            }
+            renderExchangeCart();
+            calculateExchangeDifference();
+            showToast(`Added ${productName} to exchange`, 'success');
+        }
+
+        function updateExchangeQty(productId, change) {
+            const item = exchangeCart.find(i => i.productId === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    exchangeCart = exchangeCart.filter(i => i.productId !== productId);
+                }
+            }
+            renderExchangeCart();
+            calculateExchangeDifference();
+        }
+
+        function removeFromExchangeCart(productId) {
+            exchangeCart = exchangeCart.filter(i => i.productId !== productId);
+            renderExchangeCart();
+            calculateExchangeDifference();
+        }
+
+        function renderExchangeCart() {
+            const container = document.getElementById('exchange-cart');
+            const itemsContainer = document.getElementById('exchange-cart-items');
+            
+            if (exchangeCart.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+
+            container.style.display = 'block';
+            itemsContainer.innerHTML = exchangeCart.map(item => `
+                <div class="exchange-cart-item">
+                    <div class="item-info">
+                        <strong>${item.productName}</strong>
+                        <small>${item.sku}</small>
+                    </div>
+                    <div class="item-qty">
+                        <button class="btn btn-sm btn-ghost" onclick="updateExchangeQty('${item.productId}', -1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span>${item.quantity}</span>
+                        <button class="btn btn-sm btn-ghost" onclick="updateExchangeQty('${item.productId}', 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="item-price">${formatCurrency(item.price * item.quantity)}</div>
+                    <button class="btn btn-sm btn-danger" onclick="removeFromExchangeCart('${item.productId}')">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            const total = exchangeCart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('exchange-total-amount').textContent = formatCurrency(total);
+        }
+
+        function calculateExchangeDifference() {
+            // Get return value
+            const checkboxes = document.querySelectorAll('.item-checkbox:checked');
+            let returnValue = 0;
+            checkboxes.forEach(checkbox => {
+                const index = checkbox.dataset.index;
+                const qty = parseInt(document.getElementById(`return-qty-${index}`).value) || 0;
+                const item = currentSale.items[index];
+                returnValue += item.unitPrice * qty;
+            });
+
+            // Get exchange value
+            const exchangeValue = exchangeCart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            // Calculate difference
+            const difference = exchangeValue - returnValue;
+
+            // Update display
+            document.getElementById('exchange-value').textContent = formatCurrency(exchangeValue);
+            
+            const differenceLabel = document.getElementById('difference-label');
+            const differenceAmount = document.getElementById('difference-amount');
+            const differenceRow = document.getElementById('difference-row');
+            const paymentSection = document.getElementById('exchange-payment-section');
+            const extraPaymentOptions = document.getElementById('extra-payment-options');
+            const refundOptions = document.getElementById('refund-options');
+
+            if (difference > 0) {
+                differenceLabel.textContent = 'Customer Pays Extra:';
+                differenceAmount.textContent = formatCurrency(difference);
+                differenceAmount.className = 'text-danger';
+                differenceRow.className = 'summary-row total pay-extra';
+                
+                // Show extra payment options
+                paymentSection.style.display = 'block';
+                extraPaymentOptions.style.display = 'block';
+                refundOptions.style.display = 'none';
+                document.getElementById('extra-payment-amount').textContent = formatCurrency(difference);
+                document.getElementById('extra-mobile-amount').textContent = formatCurrency(difference);
+                
+                // Show cash section by default
+                showExtraPaymentDetails('cash');
+            } else if (difference < 0) {
+                differenceLabel.textContent = 'Refund to Customer:';
+                differenceAmount.textContent = formatCurrency(Math.abs(difference));
+                differenceAmount.className = 'text-success';
+                differenceRow.className = 'summary-row total refund-due';
+                
+                // Show refund options
+                paymentSection.style.display = 'block';
+                extraPaymentOptions.style.display = 'none';
+                refundOptions.style.display = 'block';
+                document.getElementById('refund-due-amount').textContent = formatCurrency(Math.abs(difference));
+            } else {
+                differenceLabel.textContent = 'Difference:';
+                differenceAmount.textContent = '৳0.00 (Even Exchange)';
+                differenceAmount.className = 'text-muted';
+                differenceRow.className = 'summary-row total';
+                
+                // Hide payment section for even exchange
+                paymentSection.style.display = 'none';
+            }
+        }
+
+        async function submitReturn() {
+            console.log('submitReturn called');
+            console.log('currentSale:', currentSale);
+            
+            const checkboxes = document.querySelectorAll('.item-checkbox:checked');
+            console.log('Selected checkboxes:', checkboxes.length);
+            
+            if (checkboxes.length === 0) {
+                showToast('Please select at least one item to return', 'error');
+                return;
+            }
+
+            const items = [];
+            checkboxes.forEach(checkbox => {
+                const index = checkbox.dataset.index;
+                const saleItem = currentSale.items[index];
+                // Handle both populated product object and string ID
+                const productId = typeof saleItem.product === 'object' ? saleItem.product._id : saleItem.product;
+                
+                items.push({
+                    product: productId,
+                    quantity: parseInt(document.getElementById(`return-qty-${index}`).value),
+                    reason: document.getElementById(`reason-${index}`).value,
+                    condition: document.getElementById(`condition-${index}`).value
+                });
+            });
+
+            const returnType = document.getElementById('return-type').value;
+
+            // Calculate amounts for display
+            let returnValue = 0;
+            items.forEach((item, idx) => {
+                const checkbox = document.querySelector(`.item-checkbox[data-index="${idx}"]:checked`);
+                if (checkbox) {
+                    const saleItem = currentSale.items[idx];
+                    returnValue += saleItem.unitPrice * item.quantity;
+                }
+            });
+            
+            const exchangeValue = exchangeCart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const difference = exchangeValue - returnValue;
+
+            const returnData = {
+                saleId: currentSale._id,
+                type: returnType,
+                items: items,
+                refundMethod: document.getElementById('refund-method').value,
+                notes: document.getElementById('return-notes').value
+            };
+
+            // Add exchange products and payment info if in exchange mode
+            if (returnType === 'exchange') {
+                if (exchangeCart.length === 0) {
+                    showToast('Please select at least one product for exchange', 'error');
+                    return;
+                }
+                returnData.exchangeProducts = exchangeCart.map(item => ({
+                    product: item.productId,
+                    quantity: item.quantity,
+                    unitPrice: item.price
+                }));
+                
+                // Add payment/refund method for exchange
+                if (difference > 0) {
+                    const paymentDetails = getExtraPaymentDetails();
+                    if (paymentDetails === null) {
+                        return; // Validation failed
+                    }
+                    returnData.extraPaymentMethod = paymentDetails.method;
+                    returnData.extraPaymentStatus = paymentDetails.status;
+                    returnData.extraPaymentAmount = difference;
+                } else if (difference < 0) {
+                    const refundMethod = document.querySelector('input[name="refund-payment-method"]:checked');
+                    returnData.exchangeRefundMethod = refundMethod ? refundMethod.value : 'cash';
+                    returnData.exchangeRefundAmount = Math.abs(difference);
+                }
+            }
+
+            console.log('Return data being submitted:', returnData);
+
+            try {
+                const response = await api.returns.create(returnData);
+                console.log('API Response:', response);
+                if (response.success) {
+                    // Store data for receipt
+                    lastCompletedReturn = {
+                        ...response.data,
+                        returnItems: items.map((item, idx) => {
+                            const saleItem = currentSale.items.find(si => {
+                                const id = typeof si.product === 'object' ? si.product._id : si.product;
+                                return id === item.product;
+                            });
+                            return {
+                                name: saleItem?.product?.name || 'Unknown Product',
+                                sku: saleItem?.product?.sku || '',
+                                quantity: item.quantity,
+                                unitPrice: saleItem?.unitPrice || 0
+                            };
+                        }),
+                        exchangeItems: exchangeCart.map(item => ({
+                            name: item.productName,
+                            sku: item.sku,
+                            quantity: item.quantity,
+                            unitPrice: item.price
+                        })),
+                        returnValue,
+                        exchangeValue,
+                        difference,
+                        originalInvoice: currentSale.invoiceNumber,
+                        customerName: currentSale.customer?.name || 'Walk-in Customer'
+                    };
+                    
+                    // Show success modal with receipt option
+                    showSuccessModal(returnType, returnValue, exchangeValue, difference);
+                    
+                    // Reset form
+                    cancelReturn();
+                    loadStats();
+                    loadReturns();
+                } else {
+                    console.error('Return failed:', response);
+                    showToast(response.message || 'Error processing return', 'error');
+                }
+            } catch (error) {
+                console.error('Error submitting return:', error);
+                showToast(error.message || 'Error processing return', 'error');
+            }
+        }
+
+        // Store last completed return for receipt
+        let lastCompletedReturn = null;
+
+        function showSuccessModal(type, returnValue, exchangeValue, difference) {
+            const modal = document.getElementById('success-modal');
+            const title = document.getElementById('success-title');
+            const content = document.getElementById('success-modal-content');
+            
+            const isExchange = type === 'exchange';
+            title.textContent = isExchange ? 'Exchange Complete!' : 'Return Complete!';
+            
+            let html = `
+                <div class="success-content">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="success-message">
+                        <p>Transaction has been saved to history successfully!</p>
+                        <p class="transaction-number">Transaction #: <strong>${lastCompletedReturn?.returnNumber || 'N/A'}</strong></p>
+                    </div>
+                    
+                    <div class="success-summary">
+                        <div class="summary-item">
+                            <span>Original Invoice:</span>
+                            <strong>${lastCompletedReturn?.originalInvoice || 'N/A'}</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Return Value:</span>
+                            <strong>${formatCurrency(returnValue)}</strong>
+                        </div>
+            `;
+            
+            if (isExchange) {
+                html += `
+                        <div class="summary-item">
+                            <span>New Products Value:</span>
+                            <strong>${formatCurrency(exchangeValue)}</strong>
+                        </div>
+                `;
+                
+                if (difference > 0) {
+                    const paymentMethod = document.querySelector('input[name="extra-payment-method"]:checked')?.value || 'cash';
+                    html += `
+                        <div class="summary-item highlight-danger">
+                            <span>Customer Paid Extra (${paymentMethod.toUpperCase()}):</span>
+                            <strong>${formatCurrency(difference)}</strong>
+                        </div>
+                    `;
+                } else if (difference < 0) {
+                    const refundMethod = document.querySelector('input[name="refund-payment-method"]:checked')?.value || 'cash';
+                    html += `
+                        <div class="summary-item highlight-success">
+                            <span>Refunded to Customer (${refundMethod.toUpperCase()}):</span>
+                            <strong>${formatCurrency(Math.abs(difference))}</strong>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="summary-item">
+                            <span>Even Exchange</span>
+                            <strong>No payment needed</strong>
+                        </div>
+                    `;
+                }
+            }
+            
+            html += `
+                    </div>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+            modal.classList.add('open');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.remove('open');
+        }
+
+        function printReturnReceipt() {
+            if (!lastCompletedReturn) {
+                showToast('No receipt data available', 'error');
+                return;
+            }
+
+            const user = getCurrentUser();
+            const ret = lastCompletedReturn;
+            const isExchange = ret.type === 'exchange';
+            
+            const receiptWindow = window.open('', '_blank');
+            receiptWindow.document.write(`
+                <html>
+                <head>
+                    <title>${isExchange ? 'Exchange' : 'Return'} Receipt - ${ret.returnNumber}</title>
+                    <style>
+                        body { font-family: 'Courier New', monospace; max-width: 320px; margin: 0 auto; padding: 20px; }
+                        .header { text-align: center; border-bottom: 2px dashed #000; padding-bottom: 10px; margin-bottom: 15px; }
+                        .header h2 { margin: 0 0 5px 0; }
+                        .header p { margin: 0; font-size: 0.9em; }
+                        .info { margin-bottom: 15px; }
+                        .info p { margin: 3px 0; }
+                        .section-title { font-weight: bold; border-bottom: 1px solid #000; margin: 15px 0 10px 0; padding-bottom: 5px; }
+                        .items { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+                        .items th, .items td { text-align: left; padding: 3px 0; font-size: 0.9em; }
+                        .items th:last-child, .items td:last-child { text-align: right; }
+                        .totals { border-top: 1px dashed #000; margin-top: 10px; padding-top: 10px; }
+                        .total-row { display: flex; justify-content: space-between; padding: 3px 0; }
+                        .total-row.highlight { font-weight: bold; font-size: 1.1em; background: #f0f0f0; padding: 5px; margin: 5px -5px; }
+                        .footer { text-align: center; margin-top: 20px; border-top: 2px dashed #000; padding-top: 15px; }
+                        .footer p { margin: 5px 0; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h2>BranchShop</h2>
+                        <p>${user?.branch?.name || 'Branch'}</p>
+                        <p style="font-weight: bold; margin-top: 10px;">${isExchange ? '*** EXCHANGE RECEIPT ***' : '*** RETURN RECEIPT ***'}</p>
+                    </div>
+                    
+                    <div class="info">
+                        <p><strong>Receipt #:</strong> ${ret.returnNumber}</p>
+                        <p><strong>Original Invoice:</strong> ${ret.originalInvoice}</p>
+                        <p><strong>Date:</strong> ${new Date().toLocaleString()}</p>
+                        <p><strong>Customer:</strong> ${ret.customerName}</p>
+                        <p><strong>Processed By:</strong> ${user?.name || 'Employee'}</p>
+                    </div>
+                    
+                    <div class="section-title">Items Returned</div>
+                    <table class="items">
+                        <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+                        ${ret.returnItems.map(item => `
+                            <tr>
+                                <td>${item.name}</td>
+                                <td>${item.quantity}</td>
+                                <td>${formatCurrency(item.unitPrice * item.quantity)}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+                    <div class="total-row"><span>Return Total:</span><span>${formatCurrency(ret.returnValue)}</span></div>
+                    
+                    ${isExchange ? `
+                        <div class="section-title">New Products</div>
+                        <table class="items">
+                            <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+                            ${ret.exchangeItems.map(item => `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td>${item.quantity}</td>
+                                    <td>${formatCurrency(item.unitPrice * item.quantity)}</td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                        <div class="total-row"><span>New Products Total:</span><span>${formatCurrency(ret.exchangeValue)}</span></div>
+                        
+                        <div class="totals">
+                            ${ret.difference > 0 ? `
+                                <div class="total-row highlight">
+                                    <span>CUSTOMER PAID:</span>
+                                    <span>${formatCurrency(ret.difference)}</span>
+                                </div>
+                            ` : ret.difference < 0 ? `
+                                <div class="total-row highlight">
+                                    <span>REFUNDED:</span>
+                                    <span>${formatCurrency(Math.abs(ret.difference))}</span>
+                                </div>
+                            ` : `
+                                <div class="total-row highlight">
+                                    <span>EVEN EXCHANGE</span>
+                                    <span>৳0.00</span>
+                                </div>
+                            `}
+                        </div>
+                    ` : `
+                        <div class="totals">
+                            <div class="total-row highlight">
+                                <span>REFUND AMOUNT:</span>
+                                <span>${formatCurrency(ret.returnValue)}</span>
+                            </div>
+                        </div>
+                    `}
+                    
+                    <div class="footer">
+                        <p>Thank you for shopping with us!</p>
+                        <p>Returns within 3 days with receipt</p>
+                        <p style="font-size: 0.8em; margin-top: 10px;">*** END OF RECEIPT ***</p>
+                    </div>
+                </body>
+                </html>
+            `);
+            receiptWindow.document.close();
+            receiptWindow.print();
+        }
+
+        function cancelReturn() {
+            currentSale = null;
+            eligibilityData = null;
+            exchangeCart = [];
+            if (countdownInterval) clearInterval(countdownInterval);
+            
+            document.getElementById('sale-details-section').style.display = 'none';
+            document.getElementById('search-results').style.display = 'none';
+            document.getElementById('invoice-search').value = '';
+            document.getElementById('exchange-cart').style.display = 'none';
+            document.getElementById('exchange-search-results').style.display = 'none';
+            document.getElementById('exchange-payment-section').style.display = 'none';
+        }
+
+        async function loadReturns() {
+            const status = document.getElementById('status-filter').value;
+            
+            try {
+                const response = await api.returns.getAll({ status });
+                if (response.success) {
+                    allReturns = response.data;
+                    renderReturns();
+                }
+            } catch (error) {
+                console.error('Error loading returns:', error);
+            }
+        }
+
+        function renderReturns() {
+            const tbody = document.getElementById('returns-tbody');
+
+            if (allReturns.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">No returns found</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = allReturns.map(ret => {
+                const statusClass = {
+                    'pending': 'badge-warning',
+                    'approved': 'badge-info',
+                    'completed': 'badge-success',
+                    'rejected': 'badge-danger'
+                }[ret.status];
+
+                return `
+                    <tr>
+                        <td><strong>${ret.returnNumber}</strong></td>
+                        <td>${ret.originalSale?.invoiceNumber || '-'}</td>
+                        <td>
+                            <span class="badge ${ret.type === 'return' ? 'badge-primary' : 'badge-secondary'}">
+                                ${ret.type === 'return' ? 'Refund' : 'Exchange'}
+                            </span>
+                        </td>
+                        <td>${ret.items.length}</td>
+                        <td>${formatCurrency(ret.refundAmount)}</td>
+                        <td><span class="badge ${statusClass}">${ret.status}</span></td>
+                        <td>${formatDate(ret.createdAt)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-secondary" onclick="viewReturn('${ret._id}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            ${ret.status === 'pending' ? `
+                                <button class="btn btn-sm btn-success" onclick="processReturnAction('${ret._id}', 'approve')">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            ` : ''}
+                            ${ret.status === 'approved' ? `
+                                <button class="btn btn-sm btn-primary" onclick="processReturnAction('${ret._id}', 'complete')">
+                                    <i class="fas fa-check-double"></i> Complete
+                                </button>
+                            ` : ''}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function viewReturn(id) {
+            try {
+                const response = await api.returns.getOne(id);
+                if (response.success) {
+                    showReturnModal(response.data);
+                }
+            } catch (error) {
+                console.error('Error loading return:', error);
+                showToast('Error loading return details', 'error');
+            }
+        }
+
+        function showReturnModal(ret) {
+            const content = document.getElementById('return-modal-content');
+            const footer = document.getElementById('return-modal-footer');
+
+            const statusClass = {
+                'pending': 'badge-warning',
+                'approved': 'badge-info',
+                'completed': 'badge-success',
+                'rejected': 'badge-danger'
+            }[ret.status];
+
+            content.innerHTML = `
+                <div class="return-details">
+                    <div class="detail-header">
+                        <h3>${ret.returnNumber}</h3>
+                        <span class="badge ${statusClass}">${ret.status.toUpperCase()}</span>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Original Invoice</label>
+                            <span>${ret.originalSale?.invoiceNumber || '-'}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Type</label>
+                            <span>${ret.type === 'return' ? 'Refund' : 'Exchange'}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Refund Method</label>
+                            <span>${ret.refundMethod?.replace('_', ' ').toUpperCase() || '-'}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Date</label>
+                            <span>${formatDateTime(ret.createdAt)}</span>
+                        </div>
+                    </div>
+
+                    <h4>Items</h4>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Reason</th>
+                                <th>Condition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${ret.items.map(item => `
+                                <tr>
+                                    <td>${item.product?.name || 'Unknown'}</td>
+                                    <td>${item.quantity}</td>
+                                    <td>${formatCurrency(item.unitPrice)}</td>
+                                    <td>${item.reason?.replace('_', ' ')}</td>
+                                    <td>${item.condition?.replace('_', ' ')}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+
+                    <div class="refund-total">
+                        <strong>Total Refund: ${formatCurrency(ret.refundAmount)}</strong>
+                    </div>
+
+                    ${ret.notes ? `
+                        <div class="notes-section">
+                            <label>Notes:</label>
+                            <p>${ret.notes}</p>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            // Footer actions based on status
+            if (ret.status === 'pending') {
+                footer.innerHTML = `
+                    <button class="btn btn-danger" onclick="processReturnAction('${ret._id}', 'reject'); closeReturnModal();">
+                        <i class="fas fa-times"></i> Reject
+                    </button>
+                    <button class="btn btn-success" onclick="processReturnAction('${ret._id}', 'approve'); closeReturnModal();">
+                        <i class="fas fa-check"></i> Approve
+                    </button>
+                `;
+            } else if (ret.status === 'approved') {
+                footer.innerHTML = `
+                    <button class="btn btn-primary" onclick="processReturnAction('${ret._id}', 'complete'); closeReturnModal();">
+                        <i class="fas fa-check-double"></i> Complete Return
+                    </button>
+                `;
+            } else {
+                footer.innerHTML = `
+                    <button class="btn btn-secondary" onclick="closeReturnModal()">Close</button>
+                `;
+            }
+
+            document.getElementById('return-modal').classList.add('open');
+        }
+
+        async function processReturnAction(id, action) {
+            try {
+                const response = await api.returns.process(id, { action });
+                if (response.success) {
+                    showToast(`Return ${action}d successfully`, 'success');
+                    loadStats();
+                    loadReturns();
+                } else {
+                    showToast(response.message || 'Error processing return', 'error');
+                }
+            } catch (error) {
+                console.error('Error processing return:', error);
+                showToast('Error processing return', 'error');
+            }
+        }
+
+        function closeReturnModal() {
+            document.getElementById('return-modal').classList.remove('open');
+        }
+
+        // Utility functions
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-BD', { style: 'currency', currency: 'BDT' }).format(amount);
+        }
+
+        function formatDate(date) {
+            return new Date(date).toLocaleDateString('en-US', { 
+                year: 'numeric', month: 'short', day: 'numeric' 
+            });
+        }
+
+        function formatDateTime(date) {
+            return new Date(date).toLocaleString('en-US', {
+                year: 'numeric', month: 'short', day: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+        }
+
+        function formatTimeRemaining(ms) {
+            const days = Math.floor(ms / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((ms % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+
+            if (days > 0) return `${days}d ${hours}h`;
+            if (hours > 0) return `${hours}h ${minutes}m`;
+            return `${minutes}m`;
+        }
+
+        // Extra Payment Functions
+        let selectedExtraMobileProvider = 'bkash';
+
+        function showExtraPaymentDetails(method) {
+            document.getElementById('extra-cash-section').style.display = method === 'cash' ? 'block' : 'none';
+            document.getElementById('extra-card-section').style.display = method === 'card' ? 'block' : 'none';
+            document.getElementById('extra-mobile-section').style.display = method === 'mobile' ? 'block' : 'none';
+            
+            if (method === 'mobile') {
+                const amount = document.getElementById('extra-payment-amount').textContent;
+                document.getElementById('extra-mobile-amount').textContent = amount;
+            }
+        }
+
+        function calculateExtraChange() {
+            const amountStr = document.getElementById('extra-payment-amount').textContent.replace(/[^0-9.-]/g, '');
+            const required = parseFloat(amountStr) || 0;
+            const received = parseFloat(document.getElementById('extra-cash-received').value) || 0;
+            
+            const changeDisplay = document.getElementById('extra-change-display');
+            if (received >= required) {
+                changeDisplay.style.display = 'flex';
+                document.getElementById('extra-change-amount').textContent = formatCurrency(received - required);
+            } else {
+                changeDisplay.style.display = 'none';
+            }
+        }
+
+        function formatExtraCardNumber(input) {
+            let value = input.value.replace(/\s/g, '').replace(/\D/g, '');
+            let formatted = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) formatted += ' ';
+                formatted += value[i];
+            }
+            input.value = formatted;
+        }
+
+        function formatExtraExpiry(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2);
+            }
+            input.value = value;
+        }
+
+        function useExtraDemoCard(cardNumber) {
+            document.getElementById('extra-card-number').value = cardNumber;
+            showToast('Demo card applied', 'info');
+        }
+
+        function updateExtraMobileInstructions(provider) {
+            selectedExtraMobileProvider = provider;
+            const names = { bkash: 'bKash', rocket: 'Rocket', nagad: 'Nagad' };
+            document.getElementById('extra-provider-name').textContent = names[provider];
+        }
+
+        function copyExtraMerchantNumber() {
+            navigator.clipboard.writeText('01888296045');
+            showToast('Number copied!', 'success');
+        }
+
+        function validateExtraCardPayment() {
+            const cardNumber = document.getElementById('extra-card-number').value.replace(/\s/g, '');
+            const expiry = document.getElementById('extra-card-expiry').value;
+            const cvv = document.getElementById('extra-card-cvv').value;
+            const holder = document.getElementById('extra-card-holder').value;
+            
+            if (cardNumber.length < 15) {
+                showToast('Please enter a valid card number', 'error');
+                return false;
+            }
+            if (!expiry || expiry.length < 5) {
+                showToast('Please enter a valid expiry date', 'error');
+                return false;
+            }
+            if (!cvv || cvv.length < 3) {
+                showToast('Please enter a valid CVV', 'error');
+                return false;
+            }
+            if (!holder || holder.length < 2) {
+                showToast('Please enter the card holder name', 'error');
+                return false;
+            }
+            return true;
+        }
+
+        function getExtraPaymentDetails() {
+            const method = document.querySelector('input[name="extra-payment-method"]:checked')?.value || 'cash';
+            
+            if (method === 'cash') {
+                return { method: 'cash', status: 'paid' };
+            } else if (method === 'card') {
+                if (!validateExtraCardPayment()) return null;
+                return { method: 'card', status: 'paid' };
+            } else if (method === 'mobile') {
+                return { 
+                    method: 'mobile_' + selectedExtraMobileProvider, 
+                    status: 'pending' 
+                };
+            }
+            return { method: 'cash', status: 'paid' };
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+    </script>
+
+    <style>
+        .search-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .input-group .form-control {
+            flex: 1;
+        }
+
+        .input-icon {
+            padding: 0 1rem;
+            color: var(--text-secondary);
+        }
+
+        .search-results {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .sale-result-card {
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sale-result-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .sale-result-card.eligible {
+            border-left: 4px solid var(--success);
+        }
+
+        .sale-result-card.not-eligible {
+            border-left: 4px solid var(--danger);
+            opacity: 0.7;
+        }
+
+        .sale-result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .invoice-number {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .eligibility-tag {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .tag-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+
+        .tag-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        .sale-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .sale-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .time-remaining-preview {
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: var(--radius-sm);
+            color: #10B981;
+            font-size: 0.875rem;
+        }
+
+        .expired-reason {
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: var(--radius-sm);
+            color: #EF4444;
+            font-size: 0.875rem;
+        }
+
+        /* Countdown Timer Styles */
+        .countdown-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .countdown-header {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .countdown-header i {
+            margin-right: 0.5rem;
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .countdown-timer.warning {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+        }
+
+        .countdown-timer.urgent {
+            background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .time-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-md);
+            min-width: 70px;
+        }
+
+        .time-value {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-top: 0.25rem;
+        }
+
+        .time-separator {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .sale-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-item label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-item span {
+            font-weight: 600;
+        }
+
+        .return-form {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .return-summary {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin: 1rem 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid var(--border-color);
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .expired-message {
+            text-align: center;
+            padding: 3rem;
+            color: var(--danger);
+        }
+
+        .expired-message i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .expired-message h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .expired-message p {
+            color: var(--text-secondary);
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-info small {
+            color: var(--text-secondary);
+        }
+
+        .return-qty {
+            text-align: center;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .refund-total {
+            text-align: right;
+            font-size: 1.25rem;
+            color: var(--primary);
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            margin-top: 1rem;
+        }
+
+        .notes-section {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+
+        .notes-section label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .countdown-timer {
+                flex-wrap: wrap;
+            }
+
+            .time-block {
+                min-width: 60px;
+            }
+
+            .time-value {
+                font-size: 1.5rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Exchange Section Styles */
+        .exchange-section {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+            border-radius: var(--radius-lg);
+            border: 2px dashed var(--primary);
+        }
+
+        .exchange-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .exchange-search {
+            margin-bottom: 1rem;
+        }
+
+        .exchange-search .input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .exchange-results {
+            display: grid;
+            gap: 0.5rem;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .exchange-product-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: white;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--border-color);
+        }
+
+        .exchange-product-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+        }
+
+        .exchange-product-card .product-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .exchange-cart {
+            background: white;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-top: 1rem;
+        }
+
+        .exchange-cart h5 {
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .exchange-cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .exchange-cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .exchange-cart-item .item-info {
+            flex: 1;
+        }
+
+        .exchange-cart-item .item-info strong {
+            display: block;
+        }
+
+        .exchange-cart-item .item-info small {
+            color: var(--text-secondary);
+        }
+
+        .exchange-cart-item .item-qty {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .exchange-cart-item .item-qty span {
+            min-width: 24px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .exchange-cart-item .item-price {
+            font-weight: 600;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .exchange-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            border-top: 2px solid var(--border-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .exchange-total span:last-child {
+            color: var(--primary);
+        }
+
+        /* Difference row styles */
+        .summary-row.pay-extra {
+            background: #FEF2F2;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            margin-top: 0.5rem;
+        }
+
+        .summary-row.refund-due {
+            background: #ECFDF5;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            margin-top: 0.5rem;
+        }
+
+        .text-danger {
+            color: #DC2626 !important;
+            font-weight: 700;
+        }
+
+        .text-success {
+            color: #059669 !important;
+            font-weight: 700;
+        }
+
+        .text-muted {
+            color: var(--text-secondary) !important;
+        }
+
+        /* Autocomplete Suggestions Styles */
+        .search-autocomplete {
+            position: relative;
+            width: 100%;
+        }
+
+        .suggestions-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .suggestion-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.15s;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:hover {
+            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+        }
+
+        .suggestion-item.no-results {
+            color: var(--text-secondary);
+            font-style: italic;
+            cursor: default;
+        }
+
+        .suggestion-item.no-results:hover {
+            background: none;
+        }
+
+        .suggestion-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.125rem;
+        }
+
+        .suggestion-name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .suggestion-sku {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .suggestion-price {
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--bg-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+        }
+
+        /* Exchange Payment Section */
+        .exchange-payment-section {
+            margin: 1.5rem 0;
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .exchange-payment-section h5 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .payment-info {
+            margin: 0 0 1rem 0;
+            color: var(--text-secondary);
+        }
+
+        .payment-info strong {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-option {
+            cursor: pointer;
+        }
+
+        .payment-option input {
+            display: none;
+        }
+
+        .payment-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: white;
+            transition: all 0.2s;
+        }
+
+        .payment-option input:checked + .payment-btn {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+            color: var(--primary);
+        }
+
+        .payment-btn:hover {
+            border-color: var(--primary);
+        }
+
+        #extra-payment-options {
+            border-left: 4px solid #DC2626;
+            padding-left: 1rem;
+        }
+
+        #refund-options {
+            border-left: 4px solid #059669;
+            padding-left: 1rem;
+        }
+
+        /* Success Modal Styles */
+        .success-header {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+        }
+
+        .success-header h2 {
+            color: white;
+        }
+
+        .success-header .modal-close {
+            color: white;
+        }
+
+        .success-content {
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #10B981;
+            margin-bottom: 1rem;
+        }
+
+        .success-message {
+            margin-bottom: 1.5rem;
+        }
+
+        .success-message p {
+            margin: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        .transaction-number {
+            font-size: 1.1rem;
+            margin-top: 1rem !important;
+        }
+
+        .transaction-number strong {
+            color: var(--primary);
+        }
+
+        .success-summary {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-item.highlight-danger {
+            background: #FEF2F2;
+            padding: 0.75rem;
+            margin: 0.5rem -0.5rem;
+            border-radius: var(--radius-md);
+        }
+
+        .summary-item.highlight-danger strong {
+            color: #DC2626;
+        }
+
+        .summary-item.highlight-success {
+            background: #ECFDF5;
+            padding: 0.75rem;
+            margin: 0.5rem -0.5rem;
+            border-radius: var(--radius-md);
+        }
+
+        .summary-item.highlight-success strong {
+            color: #059669;
+        }
+
+        .modal-md {
+            max-width: 500px;
+        }
+    </style>
+</body>
+</html>

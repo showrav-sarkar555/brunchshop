@@ -1,0 +1,369 @@
+[
+  {
+    "_id": "694bb3bce1a381a3fbc33d41",
+    "returnNumber": "RET-20251224-00001",
+    "originalSale": "694a9425a72efc6e09bb7bd6",
+    "branch": "694a2e469e4a98298203658f",
+    "items": [
+      {
+        "product": "694a2e469e4a98298203659e",
+        "quantity": 2,
+        "unitPrice": 19.99,
+        "reason": "damaged",
+        "condition": "opened_good",
+        "_id": "694bb3bce1a381a3fbc33d42"
+      }
+    ],
+    "type": "exchange",
+    "status": "completed",
+    "refundAmount": 39.98,
+    "refundMethod": "original_method",
+    "exchangeProducts": [],
+    "exchangeDifference": 0,
+    "notes": "",
+    "processedBy": "694a2e469e4a9829820365c2",
+    "eligibleUntil": "2025-12-26T13:07:49.024Z",
+    "isEligible": true,
+    "createdAt": "2025-12-24T09:34:52.497Z",
+    "__v": 0,
+    "completedAt": "2025-12-24T09:35:26.268Z"
+  },
+  {
+    "_id": "694bb439e1a381a3fbc33de4",
+    "returnNumber": "RET-20251224-00002",
+    "originalSale": "694a3d9f719847e86ed81d3e",
+    "branch": "694a2e469e4a98298203658f",
+    "items": [
+      {
+        "product": "694a2e469e4a9829820365a4",
+        "quantity": 1,
+        "unitPrice": 149.99,
+        "reason": "defective",
+        "condition": "unopened",
+        "_id": "694bb439e1a381a3fbc33de5"
+      }
+    ],
+    "type": "return",
+    "status": "completed",
+    "refundAmount": 149.99,
+    "refundMethod": "cash",
+    "exchangeProducts": [],
+    "exchangeDifference": 0,
+    "notes": "",
+    "processedBy": "694a2e469e4a9829820365c2",
+    "eligibleUntil": "2025-12-26T06:58:39.067Z",
+    "isEligible": true,
+    "createdAt": "2025-12-24T09:36:57.613Z",
+    "__v": 0,
+    "completedAt": "2025-12-24T09:37:07.364Z"
+  },
+  {
+    "_id": "694bb6b6e1a381a3fbc33ea6",
+    "returnNumber": "RET-20251224-00003",
+    "originalSale": "694a37c8719847e86ed81c3f",
+    "branch": "694978eb79e6c248ec7956b4",
+    "items": [
+      {
+        "product": "694978ec79e6c248ec7956be",
+        "quantity": 1,
+        "unitPrice": 135000,
+        "reason": "defective",
+        "condition": "unopened",
+        "_id": "694bb6b6e1a381a3fbc33ea7"
+      }
+    ],
+    "type": "exchange",
+    "status": "completed",
+    "refundAmount": 135000,
+    "refundMethod": "original_method",
+    "exchangeProducts": [
+      {
+        "product": "694a2e469e4a9829820365bc",
+        "quantity": 1,
+        "unitPrice": 24.99,
+        "_id": "694bb6b6e1a381a3fbc33ea8"
+      },
+      {
+        "product": "694978ec79e6c248ec7956be",
+        "quantity": 1,
+        "unitPrice": 135000,
+        "_id": "694bb6b6e1a381a3fbc33ea9"
+      }
+    ],
+    "exchangeDifference": 24.989999999990687,
+    "notes": "",
+    "processedBy": "694978ec79e6c248ec7956d0",
+    "eligibleUntil": "2025-12-26T06:33:44.910Z",
+    "isEligible": true,
+    "createdAt": "2025-12-24T09:47:34.289Z",
+    "__v": 0,
+    "completedAt": "2025-12-24T09:52:29.627Z"
+  },
+  {
+    "_id": "694bb846e1a381a3fbc33fb2",
+    "returnNumber": "RET-20251224-00004",
+    "originalSale": "694bb80ae1a381a3fbc33f68",
+    "branch": "694978eb79e6c248ec7956b4",
+    "items": [
+      {
+        "product": "694978ec79e6c248ec7956bf",
+        "quantity": 1,
+        "unitPrice": 28000,
+        "reason": "defective",
+        "condition": "unopened",
+        "_id": "694bb846e1a381a3fbc33fb3"
+      }
+    ],
+    "type": "exchange",
+    "status": "rejected",
+    "refundAmount": 28000,
+    "refundMethod": "original_method",
+    "exchangeProducts": [
+      {
+        "product": "694978ec79e6c248ec7956be",
+        "quantity": 1,
+        "unitPrice": 135000,
+        "_id": "694bb846e1a381a3fbc33fb4"
+      }
+    ],
+    "exchangeDifference": 107000,
+    "notes": "",
+    "processedBy": "694978ec79e6c248ec7956d0",
+    "eligibleUntil": "2025-12-27T09:53:14.572Z",
+    "isEligible": true,
+    "createdAt": "2025-12-24T09:54:14.810Z",
+    "__v": 0
+  },
+  {
+    "_id": "694bb889e1a381a3fbc34036",
+    "returnNumber": "RET-20251224-00005",
+    "originalSale": "694bb80ae1a381a3fbc33f68",
+    "branch": "694978eb79e6c248ec7956b4",
+    "items": [
+      {
+        "product": "694978ec79e6c248ec7956bf",
+        "quantity": 1,
+        "unitPrice": 28000,
+        "reason": "defective",
+        "condition": "unopened",
+        "_id": "694bb889e1a381a3fbc34037"
+      }
+    ],
+    "type": "exchange",
+    "status": "rejected",
+    "refundAmount": 28000,
+    "refundMethod": "original_method",
+    "exchangeProducts": [
+      {
+        "product": "694978ec79e6c248ec7956be",
+        "quantity": 1,
+        "unitPrice": 135000,
+        "_id": "694bb889e1a381a3fbc34038"
+      }
+    ],
+    "exchangeDifference": 107000,
+    "notes": "",
+    "processedBy": "694978ec79e6c248ec7956d0",
+    "eligibleUntil": "2025-12-27T09:53:14.572Z",
+    "isEligible": true,
+    "createdAt": "2025-12-24T09:55:21.381Z",
+    "__v": 0
+  },
+  {
+    "_id": "694bc3d3bf63f578352631ea",
+    "returnNumber": "RET-20251224-00006",
+    "originalSale": "694bbd74bf63f5783526318c",
+    "branch": "694978eb79e6c248ec7956b4",
+    "items": [
+      {
+        "product": "694978ec79e6c248ec7956bf",
+        "quantity": 1,
+        "unitPrice": 28000,
+        "reason": "defective",
+        "condition": "unopened",
+        "_id": "694bc3d3bf63f578352631eb"
+      }
+    ],
+    "type": "return",
+    "status": "rejected",
+    "refundAmount": 28000,
+    "refundMethod": "original_method",
+    "exchangeProducts": [],
+    "exchangeDifference": 0,
+    "notes": "",
+    "processedBy": "694978ec79e6c248ec7956d0",
+    "eligibleUntil": "2025-12-27T10:16:20.937Z",
+    "isEligible": true,
+    "createdAt": "2025-12-24T10:43:31.847Z",
+    "__v": 0
+  },
+  {
+    "_id": "694bc500bf63f57835263296",
+    "returnNumber": "RET-20251224-00007",
+    "originalSale": "694bbd74bf63f5783526318c",
+    "branch": "694978eb79e6c248ec7956b4",
+    "items": [
+      {
+        "product": "694978ec79e6c248ec7956bf",
+        "quantity": 1,
+        "unitPrice": 28000,
+        "reason": "defective",
+        "condition": "unopened",
+        "_id": "694bc500bf63f57835263297"
+      }
+    ],
+    "type": "exchange",
+    "status": "rejected",
+    "refundAmount": 28000,
+    "refundMethod": "original_method",
+    "exchangeProducts": [
+      {
+        "product": "694978ec79e6c248ec7956be",
+        "quantity": 1,
+        "unitPrice": 135000,
+        "_id": "694bc500bf63f57835263298"
+      }
+    ],
+    "exchangeDifference": 107000,
+    "notes": "",
+    "processedBy": "694978ec79e6c248ec7956d0",
+    "eligibleUntil": "2025-12-27T10:16:20.937Z",
+    "isEligible": true,
+    "createdAt": "2025-12-24T10:48:32.590Z",
+    "__v": 0
+  },
+  {
+    "_id": "694bc618bf63f5783526332e",
+    "returnNumber": "RET-20251224-00008",
+    "originalSale": "694bbd74bf63f5783526318c",
+    "branch": "694978eb79e6c248ec7956b4",
+    "items": [
+      {
+        "product": "694978ec79e6c248ec7956bf",
+        "quantity": 1,
+        "unitPrice": 28000,
+        "reason": "defective",
+        "condition": "unopened",
+        "_id": "694bc618bf63f5783526332f"
+      }
+    ],
+    "type": "exchange",
+    "status": "completed",
+    "refundAmount": 28000,
+    "refundMethod": "original_method",
+    "exchangeProducts": [
+      {
+        "product": "694978ec79e6c248ec7956be",
+        "quantity": 1,
+        "unitPrice": 135000,
+        "_id": "694bc618bf63f57835263330"
+      }
+    ],
+    "exchangeDifference": 107000,
+    "notes": "",
+    "processedBy": "694978ec79e6c248ec7956d0",
+    "eligibleUntil": "2025-12-27T10:16:20.937Z",
+    "isEligible": true,
+    "createdAt": "2025-12-24T10:53:12.786Z",
+    "__v": 0,
+    "completedAt": "2025-12-24T10:53:22.767Z"
+  },
+  {
+    "_id": "694c21a45b1ca904b2f94f23",
+    "returnNumber": "RET-20251224-00009",
+    "originalSale": "694c21435b1ca904b2f94ef3",
+    "branch": "694978eb79e6c248ec7956b6",
+    "items": [
+      {
+        "product": "694978ec79e6c248ec7956c5",
+        "quantity": 1,
+        "unitPrice": 42000,
+        "reason": "defective",
+        "condition": "unopened",
+        "_id": "694c21a45b1ca904b2f94f24"
+      }
+    ],
+    "type": "exchange",
+    "status": "rejected",
+    "refundAmount": 42000,
+    "refundMethod": "original_method",
+    "exchangeProducts": [
+      {
+        "product": "694be1d67b7c06f58ab61139",
+        "quantity": 1,
+        "unitPrice": 30000,
+        "_id": "694c21a45b1ca904b2f94f25"
+      }
+    ],
+    "exchangeDifference": -12000,
+    "notes": "",
+    "processedBy": "694978ec79e6c248ec7956d4",
+    "eligibleUntil": "2025-12-27T17:22:11.942Z",
+    "isEligible": true,
+    "createdAt": "2025-12-24T17:23:48.678Z",
+    "__v": 0
+  },
+  {
+    "_id": "695b85e778dfbea34f56f39b",
+    "returnNumber": "RET-20260105-00001",
+    "originalSale": "695b840e78dfbea34f56f325",
+    "branch": "694a2e469e4a98298203658f",
+    "items": [
+      {
+        "product": "694a2e469e4a982982036592",
+        "quantity": 1,
+        "unitPrice": 1299.99,
+        "reason": "defective",
+        "condition": "unopened",
+        "_id": "695b85e778dfbea34f56f39c"
+      }
+    ],
+    "type": "return",
+    "status": "rejected",
+    "refundAmount": 1299.99,
+    "refundMethod": "original_method",
+    "exchangeProducts": [],
+    "exchangeDifference": 0,
+    "notes": "rr",
+    "processedBy": "694a2e469e4a9829820365c2",
+    "eligibleUntil": "2026-01-08T09:27:42.381Z",
+    "isEligible": true,
+    "createdAt": "2026-01-05T09:35:35.754Z",
+    "__v": 0
+  },
+  {
+    "_id": "695b864278dfbea34f56f3fb",
+    "returnNumber": "RET-20260105-00002",
+    "originalSale": "695b840e78dfbea34f56f325",
+    "branch": "694a2e469e4a98298203658f",
+    "items": [
+      {
+        "product": "694a2e469e4a982982036592",
+        "quantity": 1,
+        "unitPrice": 1299.99,
+        "reason": "defective",
+        "condition": "unopened",
+        "_id": "695b864278dfbea34f56f3fc"
+      }
+    ],
+    "type": "exchange",
+    "status": "pending",
+    "refundAmount": 1299.99,
+    "refundMethod": "original_method",
+    "exchangeProducts": [
+      {
+        "product": "694a2e469e4a9829820365a4",
+        "quantity": 1,
+        "unitPrice": 149.99,
+        "_id": "695b864278dfbea34f56f3fd"
+      }
+    ],
+    "exchangeDifference": -1150,
+    "notes": "",
+    "processedBy": "694a2e469e4a9829820365c2",
+    "eligibleUntil": "2026-01-08T09:27:42.381Z",
+    "isEligible": true,
+    "createdAt": "2026-01-05T09:37:06.468Z",
+    "__v": 0
+  }
+]

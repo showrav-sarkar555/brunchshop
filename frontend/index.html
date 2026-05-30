@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BranchShop — Multi-Branch Retail Management System</title>
+    <meta name="description" content="Streamline your multi-branch retail operations with centralized control, real-time inventory tracking, POS, and comprehensive analytics.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="js/theme.js"></script>
+</head>
+<body class="landing-page">
+
+    <!-- Animated Background -->
+    <div class="landing-bg">
+        <div class="landing-bg-gradient"></div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+            <div class="shape shape-6"></div>
+        </div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="landing-nav" id="landing-nav">
+        <div class="nav-brand">
+            <div class="nav-logo-icon">
+                <i class="fas fa-store"></i>
+            </div>
+            <span>BranchShop</span>
+        </div>
+        <div class="nav-links">
+            <a href="#features" class="nav-link-item">Features</a>
+            <a href="#how-it-works" class="nav-link-item">How It Works</a>
+            <a href="#tech-stack" class="nav-link-item">Tech Stack</a>
+            <a href="login.html" class="btn btn-outline btn-nav-cta">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+        </div>
+        <button class="nav-mobile-toggle" id="nav-mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="#features" class="mobile-nav-link">Features</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="#tech-stack" class="mobile-nav-link">Tech Stack</a>
+        <a href="login.html" class="btn btn-primary btn-block mobile-nav-link">Login</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content reveal-up">
+                <div class="hero-badge">
+                    <i class="fas fa-rocket"></i>
+                    <span>Multi-Branch Management Platform</span>
+                </div>
+                <h1>
+                    <span class="hero-line">Manage All Your</span>
+                    <span class="hero-line"><span class="gradient-text typing-text" id="typing-text"></span></span>
+                    <span class="hero-line">From One Dashboard</span>
+                </h1>
+                <p class="hero-description">
+                    Streamline your retail operations with centralized control and branch-specific autonomy. 
+                    Real-time inventory tracking, powerful POS, and data-driven insights — all in one platform.
+                </p>
+                <div class="hero-buttons">
+                    <a href="login.html" class="btn btn-primary btn-lg btn-glow">
+                        <i class="fas fa-arrow-right"></i> Get Started Now
+                    </a>
+                    <a href="#features" class="btn btn-glass btn-lg">
+                        <i class="fas fa-play-circle"></i> Explore Features
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-count="100">0</span><span class="hero-stat-suffix">%</span>
+                        <span class="hero-stat-label">Free & Open Source</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-icon"><i class="fas fa-bolt"></i></span>
+                        <span class="hero-stat-label">Real-time Sync</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-icon"><i class="fas fa-shield-alt"></i></span>
+                        <span class="hero-stat-label">Secure & Isolated</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual reveal-right">
+                <div class="dashboard-mockup">
+                    <div class="mockup-glow"></div>
+                    <div class="mockup-window">
+                        <div class="mockup-titlebar">
+                            <div class="mockup-dots">
+                                <span class="dot-red"></span>
+                                <span class="dot-yellow"></span>
+                                <span class="dot-green"></span>
+                            </div>
+                            <span class="mockup-title">Admin Dashboard</span>
+                            <div class="mockup-actions">
+                                <i class="fas fa-minus"></i>
+                                <i class="fas fa-square"></i>
+                            </div>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="mockup-sidebar-mini">
+                                <div class="mini-logo"><i class="fas fa-store"></i></div>
+                                <div class="mini-nav-item active"><i class="fas fa-tachometer-alt"></i></div>
+                                <div class="mini-nav-item"><i class="fas fa-store-alt"></i></div>
+                                <div class="mini-nav-item"><i class="fas fa-boxes"></i></div>
+                                <div class="mini-nav-item"><i class="fas fa-chart-line"></i></div>
+                                <div class="mini-nav-item"><i class="fas fa-users"></i></div>
+                            </div>
+                            <div class="mockup-content">
+                                <div class="mockup-stats-row">
+                                    <div class="mini-stat-card stat-cyan">
+                                        <i class="fas fa-dollar-sign"></i>
+                                        <div>
+                                            <span class="mini-stat-val">$24,580</span>
+                                            <span class="mini-stat-lbl">Revenue</span>
+                                        </div>
+                                    </div>
+                                    <div class="mini-stat-card stat-orange">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <div>
+                                            <span class="mini-stat-val">156</span>
+                                            <span class="mini-stat-lbl">Sales</span>
+                                        </div>
+                                    </div>
+                                    <div class="mini-stat-card stat-green">
+                                        <i class="fas fa-store"></i>
+                                        <div>
+                                            <span class="mini-stat-val">8</span>
+                                            <span class="mini-stat-lbl">Branches</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mockup-chart">
+                                    <div class="chart-bar-row">
+                                        <div class="chart-bar" style="--bar-height: 55%;" data-delay="0"></div>
+                                        <div class="chart-bar" style="--bar-height: 80%;" data-delay="1"></div>
+                                        <div class="chart-bar" style="--bar-height: 42%;" data-delay="2"></div>
+                                        <div class="chart-bar active" style="--bar-height: 95%;" data-delay="3"></div>
+                                        <div class="chart-bar" style="--bar-height: 68%;" data-delay="4"></div>
+                                        <div class="chart-bar" style="--bar-height: 85%;" data-delay="5"></div>
+                                        <div class="chart-bar" style="--bar-height: 73%;" data-delay="6"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trusted By / Features Count Strip -->
+        <section class="trust-strip reveal-up">
+            <div class="trust-strip-inner">
+                <div class="trust-item">
+                    <i class="fas fa-code-branch"></i>
+                    <div>
+                        <strong>9+</strong>
+                        <span>Modules</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-server"></i>
+                    <div>
+                        <strong>REST API</strong>
+                        <span>Architecture</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-lock"></i>
+                    <div>
+                        <strong>OAuth 2.0</strong>
+                        <span>Security</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-database"></i>
+                    <div>
+                        <strong>MongoDB</strong>
+                        <span>Database</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <div>
+                        <strong>Responsive</strong>
+                        <span>Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <div class="section-header reveal-up">
+                <span class="section-tag"><i class="fas fa-star"></i> Features</span>
+                <h2>Everything You Need to <span class="gradient-text">Manage Retail</span></h2>
+                <p>Powerful tools designed for modern multi-branch retail operations</p>
+            </div>
+            <div class="features-grid-new">
+                <div class="feature-card-new reveal-up" style="--delay: 0;">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-new feature-icon-cyan">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3>Branch Management</h3>
+                    <p>Create and manage multiple branches with full control. Track performance, assign staff, and maintain centralized operations.</p>
+                    <div class="feature-tag">Admin</div>
+                </div>
+                <div class="feature-card-new reveal-up" style="--delay: 1;">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-new feature-icon-orange">
+                        <i class="fas fa-boxes-stacked"></i>
+                    </div>
+                    <h3>Inventory Control</h3>
+                    <p>Real-time inventory tracking across all branches. Set reorder levels, manage stock transfers, and prevent stockouts.</p>
+                    <div class="feature-tag">Real-time</div>
+                </div>
+                <div class="feature-card-new reveal-up" style="--delay: 2;">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-new feature-icon-green">
+                        <i class="fas fa-cash-register"></i>
+                    </div>
+                    <h3>Point of Sale</h3>
+                    <p>Fast, intuitive POS for employees. Process sales, scan barcodes, apply discounts, and print receipts instantly.</p>
+                    <div class="feature-tag">POS</div>
+                </div>
+                <div class="feature-card-new reveal-up" style="--delay: 3;">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-new feature-icon-red">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3>Role-Based Access</h3>
+                    <p>Secure RBAC with Admin and Employee roles. Google OAuth + JWT authentication with complete branch data isolation.</p>
+                    <div class="feature-tag">Security</div>
+                </div>
+                <div class="feature-card-new reveal-up" style="--delay: 4;">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-new feature-icon-purple">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Offers & Promotions</h3>
+                    <p>Create percentage or fixed discounts. Apply globally or per-branch, with automatic calculation at checkout.</p>
+                    <div class="feature-tag">Marketing</div>
+                </div>
+                <div class="feature-card-new reveal-up" style="--delay: 5;">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-icon-new feature-icon-cyan">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Analytics & Reports</h3>
+                    <p>Visual dashboards with Chart.js. Track sales trends, compare branches, analyze employee performance, and export data.</p>
+                    <div class="feature-tag">Insights</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="how-it-works-section">
+            <div class="section-header reveal-up">
+                <span class="section-tag"><i class="fas fa-route"></i> How It Works</span>
+                <h2>Get Started in <span class="gradient-text">4 Simple Steps</span></h2>
+                <p>From sign-up to your first sale — it's that simple</p>
+            </div>
+            <div class="steps-timeline">
+                <div class="timeline-line"></div>
+                <div class="step-card reveal-up" style="--delay: 0;">
+                    <div class="step-number-badge">1</div>
+                    <div class="step-card-content">
+                        <div class="step-icon-wrap"><i class="fab fa-google"></i></div>
+                        <h3>Sign In with Google</h3>
+                        <p>Use your Gmail account for secure, passwordless authentication via OAuth 2.0</p>
+                    </div>
+                </div>
+                <div class="step-card reveal-up" style="--delay: 1;">
+                    <div class="step-number-badge">2</div>
+                    <div class="step-card-content">
+                        <div class="step-icon-wrap"><i class="fas fa-store-alt"></i></div>
+                        <h3>Setup Your Branches</h3>
+                        <p>Add store locations, configure settings, and assign employees to each branch</p>
+                    </div>
+                </div>
+                <div class="step-card reveal-up" style="--delay: 2;">
+                    <div class="step-number-badge">3</div>
+                    <div class="step-card-content">
+                        <div class="step-icon-wrap"><i class="fas fa-box-open"></i></div>
+                        <h3>Add Your Products</h3>
+                        <p>Import product catalog with SKU, pricing, and distribute inventory across branches</p>
+                    </div>
+                </div>
+                <div class="step-card reveal-up" style="--delay: 3;">
+                    <div class="step-number-badge">4</div>
+                    <div class="step-card-content">
+                        <div class="step-icon-wrap"><i class="fas fa-rocket"></i></div>
+                        <h3>Start Selling!</h3>
+                        <p>Empower employees with the POS system and track everything in real-time</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section id="tech-stack" class="tech-stack-section">
+            <div class="section-header reveal-up">
+                <span class="section-tag"><i class="fas fa-layer-group"></i> Technology</span>
+                <h2>Built with <span class="gradient-text">Modern Tech Stack</span></h2>
+                <p>Industry-standard technologies for reliability and performance</p>
+            </div>
+            <div class="tech-grid reveal-up">
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fab fa-node-js"></i></div>
+                    <h4>Node.js</h4>
+                    <p>Runtime</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fas fa-server"></i></div>
+                    <h4>Express.js</h4>
+                    <p>Backend</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fas fa-database"></i></div>
+                    <h4>MongoDB</h4>
+                    <p>Database</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fas fa-passport"></i></div>
+                    <h4>Passport.js</h4>
+                    <p>Auth</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h4>Chart.js</h4>
+                    <p>Analytics</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fab fa-js-square"></i></div>
+                    <h4>Vanilla JS</h4>
+                    <p>Frontend</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-content-new reveal-up">
+                <div class="cta-glow"></div>
+                <h2>Ready to Transform Your <span class="gradient-text">Retail Operations</span>?</h2>
+                <p>Start managing all your branches from one powerful, intelligent dashboard today.</p>
+                <div class="cta-buttons">
+                    <a href="login.html" class="btn btn-primary btn-lg btn-glow">
+                        <i class="fas fa-arrow-right"></i> Get Started Free
+                    </a>
+                    <a href="login.html" class="btn btn-glass btn-lg">
+                        <i class="fas fa-play"></i> Try Demo
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="landing-footer-new">
+        <div class="footer-content-new">
+            <div class="footer-brand-new">
+                <div class="footer-logo">
+                    <div class="nav-logo-icon"><i class="fas fa-store"></i></div>
+                    <span>BranchShop</span>
+                </div>
+                <p>Multi-Branch Retail Management System — Built for modern businesses that demand efficiency, control, and real-time insights.</p>
+                <div class="footer-social">
+                    <a href="https://github.com" target="_blank" rel="noopener" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:contact@branchshop.local" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#tech-stack">Tech Stack</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <a href="#features">Documentation</a>
+                    <a href="#tech-stack">API Reference</a>
+                    <a href="#how-it-works">Setup Guide</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Account</h4>
+                    <a href="login.html">Sign In</a>
+                    <a href="login.html">Demo Login</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom-new">
+            <p>&copy; <span id="footer-year"></span> BranchShop. Built with ❤️ for retail businesses.</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script>
+        // ===== Dynamic Year =====
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+        // ===== Typing Effect =====
+        const typingWords = ['Store Branches', 'Inventory', 'Sales & POS', 'Employees', 'Analytics'];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function typeEffect() {
+            const currentWord = typingWords[wordIndex];
+            if (isDeleting) {
+                typingEl.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % typingWords.length;
+                typeSpeed = 400;
+            }
+
+            setTimeout(typeEffect, typeSpeed);
+        }
+        typeEffect();
+
+        // ===== Scroll Reveal =====
+        const revealElements = document.querySelectorAll('.reveal-up, .reveal-right');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== Animated Counters =====
+        const counterElements = document.querySelectorAll('[data-count]');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-count'));
+                    animateCounter(entry.target, target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counterElements.forEach(el => counterObserver.observe(el));
+
+        function animateCounter(el, target) {
+            let current = 0;
+            const increment = target / 40;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    el.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current);
+                }
+            }, 40);
+        }
+
+        // ===== Navbar Scroll Effect =====
+        const nav = document.getElementById('landing-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+
+        // ===== Mobile Nav Toggle =====
+        const mobileToggle = document.getElementById('nav-mobile-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        mobileToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('open');
+            mobileToggle.querySelector('i').classList.toggle('fa-bars');
+            mobileToggle.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Close mobile nav on link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('open');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ===== Chart Bar Animation =====
+        const chartBars = document.querySelectorAll('.chart-bar');
+        const chartObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    chartBars.forEach((bar, i) => {
+                        setTimeout(() => bar.classList.add('animated'), i * 100);
+                    });
+                    chartObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const chartSection = document.querySelector('.mockup-chart');
+        if (chartSection) chartObserver.observe(chartSection);
+
+        // ===== Smooth scroll for anchor links =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

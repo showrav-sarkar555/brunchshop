@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales - Branch Shop Management</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../../js/theme.js"></script>
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="sidebar-brand">
+                <i class="fas fa-store"></i>
+                <span>BranchShop</span>
+            </a>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Management</div>
+                <a href="branches.html" class="nav-link">
+                    <i class="fas fa-store-alt"></i>
+                    <span>Branches</span>
+                </a>
+                <a href="products.html" class="nav-link">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </a>
+                <a href="inventory.html" class="nav-link">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="stock-transfers.html" class="nav-link">
+                    <i class="fas fa-truck"></i>
+                    <span>Stock Transfers</span>
+                </a>
+                <a href="employees.html" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Employees</span>
+                </a>
+                <a href="customers.html" class="nav-link">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="offers.html" class="nav-link">
+                    <i class="fas fa-tags"></i>
+                    <span>Offers</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="sales.html" class="nav-link active">
+                    <i class="fas fa-receipt"></i>
+                    <span>Sales</span>
+                </a>
+                <a href="defects.html" class="nav-link">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Defect Reports</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Analytics</div>
+                <a href="reports.html" class="nav-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">
+                    <span id="user-initial">A</span>
+                </div>
+                <div class="user-details">
+                    <div class="user-name" id="user-name">Admin User</div>
+                    <div class="user-role" id="user-role">Administrator</div>
+                </div>
+                <button class="btn-icon btn-ghost" onclick="logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Sales History</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-secondary" onclick="exportSales()">
+                    <i class="fas fa-download"></i>
+                    <span>Export</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Stats -->
+            <div class="stats-grid stats-grid-4 mb-4">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="today-revenue">৳0.00</div>
+                    <div class="stat-label">Today's Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon success">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="today-sales">0</div>
+                    <div class="stat-label">Today's Sales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-shopping-basket"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="avg-basket">৳0.00</div>
+                    <div class="stat-label">Avg. Basket</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon info">
+                            <i class="fas fa-cubes"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="items-sold">0</div>
+                    <div class="stat-label">Items Sold</div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="filter-row">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-input" placeholder="Search by invoice..." onkeyup="filterSales()">
+                        </div>
+                        <select id="branch-filter" class="form-control" onchange="filterSales()" style="max-width: 200px;">
+                            <option value="">All Branches</option>
+                        </select>
+                        <input type="date" id="date-from" class="form-control" onchange="filterSales()" style="max-width: 180px;">
+                        <input type="date" id="date-to" class="form-control" onchange="filterSales()" style="max-width: 180px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Table -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Branch</th>
+                                    <th>Cashier</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Payment</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-table">
+                                <tr>
+                                    <td colspan="8" class="text-center">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sale Detail Modal -->
+    <div class="modal" id="sale-modal">
+        <div class="modal-overlay" onclick="closeSaleModal()"></div>
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title">Sale Details</h3>
+                <button class="modal-close" onclick="closeSaleModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="sale-header-info">
+                    <div class="grid-3">
+                        <div>
+                            <label>Invoice Number</label>
+                            <p id="detail-invoice" class="font-bold">-</p>
+                        </div>
+                        <div>
+                            <label>Branch</label>
+                            <p id="detail-branch">-</p>
+                        </div>
+                        <div>
+                            <label>Date & Time</label>
+                            <p id="detail-date">-</p>
+                        </div>
+                    </div>
+                    <div class="grid-3 mt-3">
+                        <div>
+                            <label>Cashier</label>
+                            <p id="detail-cashier">-</p>
+                        </div>
+                        <div>
+                            <label>Payment Method</label>
+                            <p id="detail-payment">-</p>
+                        </div>
+                        <div>
+                            <label>Status</label>
+                            <p id="detail-status">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h4>Items</h4>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th>Discount</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detail-items">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="sale-totals mt-4">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span id="detail-subtotal">৳0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Discount</span>
+                        <span id="detail-discount" class="text-success">-৳0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax</span>
+                        <span id="detail-tax">৳0.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Grand Total</span>
+                        <span id="detail-grand-total">৳0.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeSaleModal()">Close</button>
+                <button type="button" class="btn btn-primary" onclick="printReceipt()">
+                    <i class="fas fa-print"></i> Print Receipt
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        // Check authentication
+        if (!checkAuth('admin')) {
+            // Will redirect
+        }
+
+        let allSales = [];
+        let allBranches = [];
+        let currentSale = null;
+
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Load user info
+        function loadUserInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-role').textContent = user.role;
+                document.getElementById('user-initial').textContent = user.name.charAt(0).toUpperCase();
+                
+                if (user.avatar) {
+                    document.getElementById('user-avatar').innerHTML = 
+                        `<img src="${user.avatar}" alt="${user.name}">`;
+                }
+            }
+        }
+
+        // Load initial data
+        async function loadData() {
+            try {
+                // Load branches
+                const branchResponse = await api.branches.getAll();
+                if (branchResponse.success) {
+                    allBranches = branchResponse.data;
+                    populateBranchFilter();
+                }
+
+                // Set default date range (last 30 days)
+                const today = new Date();
+                const thirtyDaysAgo = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
+                document.getElementById('date-to').value = today.toISOString().split('T')[0];
+                document.getElementById('date-from').value = thirtyDaysAgo.toISOString().split('T')[0];
+
+                // Load sales
+                await loadSales();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showToast('Failed to load data', 'error');
+            }
+        }
+
+        // Populate branch filter
+        function populateBranchFilter() {
+            const select = document.getElementById('branch-filter');
+            select.innerHTML = '<option value="">All Branches</option>' + 
+                allBranches.map(b => `<option value="${b._id}">${b.name}</option>`).join('');
+        }
+
+        // Load sales
+        async function loadSales() {
+            try {
+                const params = {
+                    startDate: document.getElementById('date-from').value,
+                    endDate: document.getElementById('date-to').value
+                };
+                
+                const branchFilter = document.getElementById('branch-filter').value;
+                if (branchFilter) params.branch = branchFilter;
+
+                const response = await api.sales.getAll(params);
+                if (response.success) {
+                    allSales = response.data;
+                    updateStats();
+                    renderSales(allSales);
+                }
+            } catch (error) {
+                console.error('Error loading sales:', error);
+                showToast('Failed to load sales', 'error');
+            }
+        }
+
+        // Update stats
+        function updateStats() {
+            const today = new Date().toDateString();
+            const todaySales = allSales.filter(s => new Date(s.createdAt).toDateString() === today);
+            
+            const todayRevenue = todaySales.reduce((sum, s) => sum + s.grandTotal, 0);
+            const totalItems = todaySales.reduce((sum, s) => sum + s.items.reduce((i, item) => i + item.quantity, 0), 0);
+            const avgBasket = todaySales.length > 0 ? todayRevenue / todaySales.length : 0;
+
+            document.getElementById('today-revenue').textContent = formatCurrency(todayRevenue);
+            document.getElementById('today-sales').textContent = todaySales.length;
+            document.getElementById('avg-basket').textContent = formatCurrency(avgBasket);
+            document.getElementById('items-sold').textContent = totalItems;
+        }
+
+        // Render sales
+        function renderSales(sales) {
+            const tbody = document.getElementById('sales-table');
+            
+            if (sales.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="text-center">
+                            <div class="empty-state-inline">
+                                <i class="fas fa-receipt"></i>
+                                <p>No sales found</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = sales.map(sale => {
+                const totalItems = sale.items.reduce((sum, item) => sum + item.quantity, 0);
+                return `
+                    <tr>
+                        <td><strong>${sale.invoiceNumber}</strong></td>
+                        <td>${sale.branch?.name || 'N/A'}</td>
+                        <td>${sale.employee?.name || 'N/A'}</td>
+                        <td>${totalItems} items</td>
+                        <td><strong>${formatCurrency(sale.grandTotal)}</strong></td>
+                        <td>
+                            <span class="badge badge-info">${sale.paymentMethod}</span>
+                        </td>
+                        <td>${formatDateTime(sale.createdAt)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-secondary" onclick="viewSale('${sale._id}')" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Filter sales
+        function filterSales() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            
+            let filtered = allSales.filter(sale => {
+                return sale.invoiceNumber.toLowerCase().includes(searchTerm);
+            });
+
+            renderSales(filtered);
+        }
+
+        // View sale details
+        function viewSale(id) {
+            const sale = allSales.find(s => s._id === id);
+            if (!sale) return;
+
+            currentSale = sale;
+
+            document.getElementById('detail-invoice').textContent = sale.invoiceNumber;
+            document.getElementById('detail-branch').textContent = sale.branch?.name || 'N/A';
+            document.getElementById('detail-date').textContent = formatDateTime(sale.createdAt);
+            document.getElementById('detail-cashier').textContent = sale.employee?.name || 'N/A';
+            document.getElementById('detail-payment').textContent = sale.paymentMethod;
+            document.getElementById('detail-status').innerHTML = `
+                <span class="badge ${sale.status === 'completed' ? 'badge-success' : 'badge-warning'}">${sale.status}</span>
+            `;
+
+            // Render items
+            document.getElementById('detail-items').innerHTML = sale.items.map(item => `
+                <tr>
+                    <td>${item.product?.name || 'Unknown Product'}</td>
+                    <td>${formatCurrency(item.price)}</td>
+                    <td>${item.quantity}</td>
+                    <td class="text-success">-${formatCurrency(item.discount || 0)}</td>
+                    <td><strong>${formatCurrency(item.total)}</strong></td>
+                </tr>
+            `).join('');
+
+            document.getElementById('detail-subtotal').textContent = formatCurrency(sale.subtotal);
+            document.getElementById('detail-discount').textContent = `-${formatCurrency(sale.discount || 0)}`;
+            document.getElementById('detail-tax').textContent = formatCurrency(sale.tax || 0);
+            document.getElementById('detail-grand-total').textContent = formatCurrency(sale.grandTotal);
+
+            document.getElementById('sale-modal').classList.add('open');
+        }
+
+        // Close sale modal
+        function closeSaleModal() {
+            document.getElementById('sale-modal').classList.remove('open');
+            currentSale = null;
+        }
+
+        // Print receipt
+        function printReceipt() {
+            if (!currentSale) return;
+            
+            // Create printable receipt
+            const receiptWindow = window.open('', '_blank');
+            receiptWindow.document.write(`
+                <html>
+                <head>
+                    <title>Receipt - ${currentSale.invoiceNumber}</title>
+                    <style>
+                        body { font-family: 'Courier New', monospace; max-width: 300px; margin: 0 auto; padding: 20px; }
+                        .header { text-align: center; border-bottom: 1px dashed #000; padding-bottom: 10px; margin-bottom: 10px; }
+                        .info { margin-bottom: 10px; }
+                        .items { width: 100%; border-collapse: collapse; }
+                        .items th, .items td { text-align: left; padding: 5px 0; }
+                        .items th:last-child, .items td:last-child { text-align: right; }
+                        .totals { border-top: 1px dashed #000; margin-top: 10px; padding-top: 10px; }
+                        .total-row { display: flex; justify-content: space-between; }
+                        .grand-total { font-weight: bold; font-size: 1.2em; margin-top: 10px; }
+                        .footer { text-align: center; margin-top: 20px; border-top: 1px dashed #000; padding-top: 10px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h2>BranchShop</h2>
+                        <p>${currentSale.branch?.name || ''}</p>
+                    </div>
+                    <div class="info">
+                        <p>Invoice: ${currentSale.invoiceNumber}</p>
+                        <p>Date: ${formatDateTime(currentSale.createdAt)}</p>
+                        <p>Cashier: ${currentSale.employee?.name || 'N/A'}</p>
+                    </div>
+                    <table class="items">
+                        <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+                        ${currentSale.items.map(item => `
+                            <tr>
+                                <td>${item.product?.name || 'Unknown'}</td>
+                                <td>${item.quantity}</td>
+                                <td>${formatCurrency(item.total)}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+                    <div class="totals">
+                        <div class="total-row"><span>Subtotal:</span><span>${formatCurrency(currentSale.subtotal)}</span></div>
+                        <div class="total-row"><span>Discount:</span><span>-${formatCurrency(currentSale.discount || 0)}</span></div>
+                        <div class="total-row"><span>Tax:</span><span>${formatCurrency(currentSale.tax || 0)}</span></div>
+                        <div class="total-row grand-total"><span>Total:</span><span>${formatCurrency(currentSale.grandTotal)}</span></div>
+                    </div>
+                    <p>Payment: ${currentSale.paymentMethod}</p>
+                    <div class="footer">
+                        <p>Thank you for shopping!</p>
+                    </div>
+                </body>
+                </html>
+            `);
+            receiptWindow.document.close();
+            receiptWindow.print();
+        }
+
+        // Export sales
+        function exportSales() {
+            if (allSales.length === 0) {
+                showToast('No sales to export', 'warning');
+                return;
+            }
+
+            // Create CSV
+            const headers = ['Invoice', 'Branch', 'Cashier', 'Items', 'Total', 'Payment', 'Date'];
+            const rows = allSales.map(sale => [
+                sale.invoiceNumber,
+                sale.branch?.name || 'N/A',
+                sale.employee?.name || 'N/A',
+                sale.items.reduce((sum, item) => sum + item.quantity, 0),
+                sale.grandTotal.toFixed(2),
+                sale.paymentMethod,
+                new Date(sale.createdAt).toLocaleString()
+            ]);
+
+            const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `sales_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            
+            URL.revokeObjectURL(url);
+            showToast('Sales exported successfully', 'success');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserInfo();
+            loadData();
+        });
+    </script>
+
+    <style>
+        .stats-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-row .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .badge-info {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: #F59E0B;
+        }
+
+        .sale-header-info {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+        }
+
+        .sale-header-info label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .sale-header-info p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .sale-totals {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+        .total-row.grand-total {
+            border-top: 2px solid var(--border-color);
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .font-bold {
+            font-weight: 600;
+        }
+
+        .empty-state-inline {
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-inline i {
+            font-size: 2rem;
+            opacity: 0.5;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .stats-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .filter-row {
+                flex-direction: column;
+            }
+            
+            .filter-row input,
+            .filter-row select {
+                max-width: none !important;
+            }
+
+            .stats-grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

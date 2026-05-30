@@ -1,0 +1,76 @@
+[
+  {
+    "_id": "694a372e719847e86ed81c1c",
+    "name": "winter offer",
+    "description": "hbb",
+    "type": "percentage",
+    "value": 49.99,
+    "maxDiscount": 25,
+    "minPurchase": 100,
+    "scope": "branch",
+    "branches": [
+      "694978eb79e6c248ec7956b3"
+    ],
+    "products": [],
+    "categories": [],
+    "startDate": "2025-12-23T06:30:00.000Z",
+    "endDate": "2025-12-30T06:30:00.000Z",
+    "usedCount": 0,
+    "isActive": true,
+    "createdBy": "69492559ebf5089c26c175dc",
+    "createdAt": "2025-12-23T06:31:10.068Z",
+    "updatedAt": "2025-12-24T12:35:54.552Z",
+    "__v": 0,
+    "image": "https://img.freepik.com/free-vector/flat-horizontal-sale-banner-template-winter-season-celebration_23-2150973448.jpg?ga=GA1.1.616794549.1709835364&semt=ais_hybrid&w=740&q=80"
+  },
+  {
+    "_id": "694a763e5e121035bdbb2c64",
+    "name": "ctg offer",
+    "description": "nnn",
+    "type": "fixed",
+    "value": 25,
+    "maxDiscount": 60,
+    "minPurchase": 200,
+    "scope": "branch",
+    "branches": [
+      "694978eb79e6c248ec7956b4"
+    ],
+    "products": [],
+    "categories": [],
+    "image": "https://img.freepik.com/free-vector/flat-horizontal-sale-banner-template-winter-season-celebration_23-2150973448.jpg?ga=GA1.1.616794549.1709835364&semt=ais_hybrid&w=740&q=80",
+    "startDate": "2025-12-23T10:58:00.000Z",
+    "endDate": "2025-12-30T10:58:00.000Z",
+    "usedCount": 0,
+    "isActive": true,
+    "createdBy": "6949247febf5089c26c1756d",
+    "createdAt": "2025-12-23T11:00:14.935Z",
+    "updatedAt": "2025-12-24T12:35:46.174Z",
+    "__v": 0
+  },
+  {
+    "_id": "694bdbf935932dfe86532f21",
+    "name": "khulna",
+    "description": "winter",
+    "type": "fixed",
+    "value": 15,
+    "maxDiscount": null,
+    "minPurchase": 0,
+    "scope": "branch",
+    "branches": [
+      "694978eb79e6c248ec7956b7"
+    ],
+    "products": [
+      "694be1d67b7c06f58ab61139"
+    ],
+    "categories": [],
+    "image": "https://i5.walmartimages.com/seo/NBD-Digital-Camera-64MP-4K-Video-Camera-Youtube-Vlogging-Camera-for-Photography-with-40X-Zoom_ef55efb3-216c-425b-88bc-0bce6dfd7551.ed0f3f30cfb94d992f1b7b8e02300302.jpeg",
+    "startDate": "2025-12-24T12:26:00.000Z",
+    "endDate": "2025-12-31T12:26:00.000Z",
+    "usedCount": 0,
+    "isActive": true,
+    "createdBy": "6949247febf5089c26c1756d",
+    "createdAt": "2025-12-24T12:26:33.453Z",
+    "updatedAt": "2025-12-24T14:01:35.579Z",
+    "__v": 0
+  }
+]

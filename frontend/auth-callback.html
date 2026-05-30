@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authenticating...</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/theme.js"></script>
+</head>
+<body class="auth-callback-page">
+    <div class="callback-container">
+        <div class="callback-content">
+            <div class="spinner"></div>
+            <h2>Authenticating...</h2>
+            <p>Please wait while we log you in</p>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script>
+        // Handle OAuth callback
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            const error = urlParams.get('error');
+
+            if (error) {
+                window.location.href = '/login.html?error=' + error;
+                return;
+            }
+
+            if (token) {
+                // Store token
+                localStorage.setItem('token', token);
+
+                // Fetch user info and redirect
+                fetch(API_BASE_URL + '/auth/me', {
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        localStorage.setItem('user', JSON.stringify(data.data));
+                        // Redirect based on role
+                        if (data.data.role === 'admin') {
+                            window.location.href = '/pages/admin/dashboard.html';
+                        } else {
+                            window.location.href = '/pages/employee/dashboard.html';
+                        }
+                    } else {
+                        window.location.href = '/login.html?error=auth_failed';
+                    }
+                })
+                .catch(() => {
+                    window.location.href = '/login.html?error=auth_failed';
+                });
+            } else {
+                window.location.href = '/login.html';
+            }
+        });
+    </script>
+</body>
+</html>

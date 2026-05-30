@@ -1,0 +1,113 @@
+[
+  {
+    "_id": "694978eb79e6c248ec7956b3",
+    "name": "Dhaka Central",
+    "code": "DHK-01",
+    "address": {
+      "street": "Gulshan 1",
+      "city": "Dhaka",
+      "country": "Bangladesh"
+    },
+    "phone": "+880 1711-100100",
+    "email": "dhaka@branchshop.com",
+    "manager": null,
+    "status": "active",
+    "createdBy": "6949247febf5089c26c1756d",
+    "__v": 0,
+    "createdAt": "2025-12-22T16:59:24.002Z",
+    "updatedAt": "2025-12-22T16:59:24.002Z"
+  },
+  {
+    "_id": "694978eb79e6c248ec7956b4",
+    "name": "Chittagong Branch",
+    "code": "CTG-01",
+    "address": {
+      "street": "Agrabad",
+      "city": "Chittagong",
+      "country": "Bangladesh"
+    },
+    "phone": "+880 1711-100200",
+    "email": "ctg@branchshop.com",
+    "manager": null,
+    "status": "active",
+    "createdBy": "6949247febf5089c26c1756d",
+    "__v": 0,
+    "createdAt": "2025-12-22T16:59:24.003Z",
+    "updatedAt": "2025-12-22T16:59:24.003Z"
+  },
+  {
+    "_id": "694978eb79e6c248ec7956b5",
+    "name": "Sylhet Branch",
+    "code": "SYL-01",
+    "address": {
+      "street": "[object Object]",
+      "city": "Not Specified",
+      "state": "",
+      "zipCode": "",
+      "country": "USA"
+    },
+    "phone": "+880 1711-100300",
+    "email": "sylhet@branchshop.com",
+    "manager": null,
+    "status": "active",
+    "createdBy": "6949247febf5089c26c1756d",
+    "__v": 0,
+    "createdAt": "2025-12-22T16:59:24.003Z",
+    "updatedAt": "2025-12-24T13:44:19.903Z"
+  },
+  {
+    "_id": "694978eb79e6c248ec7956b6",
+    "name": "Rajshahi Branch",
+    "code": "RAJ-01",
+    "address": {
+      "street": "Shaheb Bazar",
+      "city": "Rajshahi",
+      "country": "Bangladesh"
+    },
+    "phone": "+880 1711-100400",
+    "email": "rajshahi@branchshop.com",
+    "manager": null,
+    "status": "active",
+    "createdBy": "6949247febf5089c26c1756d",
+    "__v": 0,
+    "createdAt": "2025-12-22T16:59:24.003Z",
+    "updatedAt": "2025-12-22T16:59:24.003Z"
+  },
+  {
+    "_id": "694978eb79e6c248ec7956b7",
+    "name": "Khulna Branch",
+    "code": "KHL-01",
+    "address": {
+      "street": "Sonadanga",
+      "city": "Khulna",
+      "country": "Bangladesh"
+    },
+    "phone": "+880 1711-100500",
+    "email": "khulna@branchshop.com",
+    "manager": null,
+    "status": "active",
+    "createdBy": "6949247febf5089c26c1756d",
+    "__v": 0,
+    "createdAt": "2025-12-22T16:59:24.003Z",
+    "updatedAt": "2025-12-22T16:59:24.003Z"
+  },
+  {
+    "_id": "694a2e469e4a98298203658f",
+    "name": "Demo Branch - Downtown",
+    "code": "DEMO01",
+    "address": {
+      "street": "123 Main Street",
+      "city": "Demo City",
+      "state": "DC",
+      "zipCode": "12345",
+      "country": "USA"
+    },
+    "phone": "555-0100",
+    "manager": null,
+    "status": "active",
+    "createdBy": "6949247febf5089c26c1756d",
+    "createdAt": "2025-12-23T05:53:10.766Z",
+    "updatedAt": "2025-12-23T05:53:10.766Z",
+    "__v": 0
+  }
+]

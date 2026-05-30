@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defect Reports - Branch Shop Management</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../../js/theme.js"></script>
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="sidebar-brand">
+                <i class="fas fa-store"></i>
+                <span>BranchShop</span>
+            </a>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Management</div>
+                <a href="branches.html" class="nav-link">
+                    <i class="fas fa-store-alt"></i>
+                    <span>Branches</span>
+                </a>
+                <a href="products.html" class="nav-link">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </a>
+                <a href="inventory.html" class="nav-link">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="stock-transfers.html" class="nav-link">
+                    <i class="fas fa-truck"></i>
+                    <span>Stock Transfers</span>
+                </a>
+                <a href="employees.html" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Employees</span>
+                </a>
+                <a href="customers.html" class="nav-link">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="offers.html" class="nav-link">
+                    <i class="fas fa-tags"></i>
+                    <span>Offers</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="sales.html" class="nav-link">
+                    <i class="fas fa-receipt"></i>
+                    <span>Sales</span>
+                </a>
+                <a href="defects.html" class="nav-link active">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Defect Reports</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Analytics</div>
+                <a href="reports.html" class="nav-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">
+                    <span id="user-initial">A</span>
+                </div>
+                <div class="user-details">
+                    <div class="user-name" id="user-name">Admin User</div>
+                    <div class="user-role" id="user-role">Administrator</div>
+                </div>
+                <button class="btn-icon btn-ghost" onclick="logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Defect Reports</h1>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Stats -->
+            <div class="stats-grid stats-grid-4 mb-4">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="pending-count">0</div>
+                    <div class="stat-label">Pending Review</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="approved-count">0</div>
+                    <div class="stat-label">Approved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon danger">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="rejected-count">0</div>
+                    <div class="stat-label">Rejected</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon info">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="total-loss">?0</div>
+                    <div class="stat-label">Total Loss Value</div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="filter-row">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-input" placeholder="Search defects..." onkeyup="filterDefects()">
+                        </div>
+                        <select id="branch-filter" class="form-control" onchange="filterDefects()" style="max-width: 200px;">
+                            <option value="">All Branches</option>
+                        </select>
+                        <select id="status-filter" class="form-control" onchange="filterDefects()" style="max-width: 150px;">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <select id="type-filter" class="form-control" onchange="filterDefects()" style="max-width: 150px;">
+                            <option value="">All Types</option>
+                            <option value="damaged">Damaged</option>
+                            <option value="expired">Expired</option>
+                            <option value="lost">Lost</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Defects Table -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Branch</th>
+                                    <th>Type</th>
+                                    <th>Quantity</th>
+                                    <th>Loss Value</th>
+                                    <th>Reported By</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="defects-table">
+                                <tr>
+                                    <td colspan="9" class="text-center">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Review Modal -->
+    <div class="modal" id="review-modal">
+        <div class="modal-overlay" onclick="closeReviewModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Review Defect Report</h3>
+                <button class="modal-close" onclick="closeReviewModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="defect-details">
+                    <div class="grid-2">
+                        <div>
+                            <label>Product</label>
+                            <p id="review-product" class="font-bold">-</p>
+                        </div>
+                        <div>
+                            <label>Branch</label>
+                            <p id="review-branch">-</p>
+                        </div>
+                    </div>
+                    <div class="grid-2 mt-3">
+                        <div>
+                            <label>Defect Type</label>
+                            <p id="review-type">-</p>
+                        </div>
+                        <div>
+                            <label>Quantity</label>
+                            <p id="review-quantity">-</p>
+                        </div>
+                    </div>
+                    <div class="grid-2 mt-3">
+                        <div>
+                            <label>Loss Value</label>
+                            <p id="review-value" class="text-danger font-bold">-</p>
+                        </div>
+                        <div>
+                            <label>Reported By</label>
+                            <p id="review-reporter">-</p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <label>Description</label>
+                        <p id="review-description">-</p>
+                    </div>
+                    <div class="mt-3" id="review-images-container" style="display: none;">
+                        <label>Attached Images</label>
+                        <div id="review-images" class="image-grid"></div>
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <label for="admin-notes">Admin Notes</label>
+                    <textarea id="admin-notes" class="form-control" rows="3" placeholder="Add notes about your decision..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeReviewModal()">Cancel</button>
+                <button type="button" class="btn btn-danger" onclick="rejectDefect()">
+                    <i class="fas fa-times"></i> Reject
+                </button>
+                <button type="button" class="btn btn-success" onclick="approveDefect()">
+                    <i class="fas fa-check"></i> Approve
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        // Check authentication
+        if (!checkAuth('admin')) {
+            // Will redirect
+        }
+
+        let allDefects = [];
+        let allBranches = [];
+        let currentDefect = null;
+
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Load user info
+        function loadUserInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-role').textContent = user.role;
+                document.getElementById('user-initial').textContent = user.name.charAt(0).toUpperCase();
+                
+                if (user.avatar) {
+                    document.getElementById('user-avatar').innerHTML = 
+                        `<img src="${user.avatar}" alt="${user.name}">`;
+                }
+            }
+        }
+
+        // Load initial data
+        async function loadData() {
+            try {
+                // Load branches
+                const branchResponse = await api.branches.getAll();
+                if (branchResponse.success) {
+                    allBranches = branchResponse.data;
+                    populateBranchFilter();
+                }
+
+                // Load defects
+                await loadDefects();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showToast('Failed to load data', 'error');
+            }
+        }
+
+        // Populate branch filter
+        function populateBranchFilter() {
+            const select = document.getElementById('branch-filter');
+            select.innerHTML = '<option value="">All Branches</option>' + 
+                allBranches.map(b => `<option value="${b._id}">${b.name}</option>`).join('');
+        }
+
+        // Load defects
+        async function loadDefects() {
+            try {
+                const response = await api.defects.getAll();
+                if (response.success) {
+                    allDefects = response.data;
+                    updateStats();
+                    renderDefects(allDefects);
+                }
+            } catch (error) {
+                console.error('Error loading defects:', error);
+                showToast('Failed to load defects', 'error');
+            }
+        }
+
+        // Update stats
+        function updateStats() {
+            const pending = allDefects.filter(d => d.status === 'pending').length;
+            const approved = allDefects.filter(d => d.status === 'approved').length;
+            const rejected = allDefects.filter(d => d.status === 'rejected').length;
+            const totalLoss = allDefects
+                .filter(d => d.status === 'approved')
+                .reduce((sum, d) => sum + (d.lossValue || 0), 0);
+
+            document.getElementById('pending-count').textContent = pending;
+            document.getElementById('approved-count').textContent = approved;
+            document.getElementById('rejected-count').textContent = rejected;
+            document.getElementById('total-loss').textContent = formatCurrency(totalLoss);
+        }
+
+        // Render defects
+        function renderDefects(defects) {
+            const tbody = document.getElementById('defects-table');
+            
+            if (defects.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="text-center">
+                            <div class="empty-state-inline">
+                                <i class="fas fa-check-circle"></i>
+                                <p>No defect reports found</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = defects.map(defect => {
+                const statusClass = {
+                    'pending': 'badge-warning',
+                    'approved': 'badge-success',
+                    'rejected': 'badge-danger'
+                }[defect.status];
+
+                const typeClass = {
+                    'damaged': 'badge-danger',
+                    'expired': 'badge-warning',
+                    'lost': 'badge-secondary',
+                    'other': 'badge-info'
+                }[defect.defectType];
+
+                return `
+                    <tr>
+                        <td>
+                            <strong>${defect.product?.name || 'Unknown'}</strong>
+                            <small class="d-block text-muted">${defect.product?.sku || ''}</small>
+                        </td>
+                        <td>${defect.branch?.name || 'N/A'}</td>
+                        <td><span class="badge ${typeClass}">${defect.defectType}</span></td>
+                        <td>${defect.quantity}</td>
+                        <td class="text-danger"><strong>${formatCurrency(defect.lossValue || 0)}</strong></td>
+                        <td>${defect.reportedBy?.name || 'N/A'}</td>
+                        <td><span class="badge ${statusClass}">${defect.status}</span></td>
+                        <td>${formatDateTime(defect.createdAt)}</td>
+                        <td>
+                            ${defect.status === 'pending' ? `
+                                <button class="btn btn-sm btn-primary" onclick="reviewDefect('${defect._id}')" title="Review">
+                                    <i class="fas fa-eye"></i> Review
+                                </button>
+                            ` : `
+                                <button class="btn btn-sm btn-secondary" onclick="viewDefect('${defect._id}')" title="View">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            `}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Filter defects
+        function filterDefects() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const branchFilter = document.getElementById('branch-filter').value;
+            const statusFilter = document.getElementById('status-filter').value;
+            const typeFilter = document.getElementById('type-filter').value;
+
+            let filtered = allDefects.filter(defect => {
+                const matchesSearch = (defect.product?.name || '').toLowerCase().includes(searchTerm) ||
+                                     (defect.product?.sku || '').toLowerCase().includes(searchTerm);
+                const matchesBranch = !branchFilter || defect.branch?._id === branchFilter;
+                const matchesStatus = !statusFilter || defect.status === statusFilter;
+                const matchesType = !typeFilter || defect.defectType === typeFilter;
+                return matchesSearch && matchesBranch && matchesStatus && matchesType;
+            });
+
+            renderDefects(filtered);
+        }
+
+        // Review defect
+        function reviewDefect(id) {
+            const defect = allDefects.find(d => d._id === id);
+            if (!defect) return;
+
+            currentDefect = defect;
+            showDefectDetails(defect);
+            document.getElementById('review-modal').classList.add('open');
+        }
+
+        // View defect (read-only)
+        function viewDefect(id) {
+            const defect = allDefects.find(d => d._id === id);
+            if (!defect) return;
+
+            currentDefect = defect;
+            showDefectDetails(defect);
+            document.getElementById('admin-notes').value = defect.adminNotes || '';
+            document.getElementById('admin-notes').disabled = true;
+            
+            // Hide action buttons for non-pending
+            const footer = document.querySelector('#review-modal .modal-footer');
+            footer.innerHTML = `
+                <button type="button" class="btn btn-secondary" onclick="closeReviewModal()">Close</button>
+            `;
+            
+            document.getElementById('review-modal').classList.add('open');
+        }
+
+        // Show defect details
+        function showDefectDetails(defect) {
+            document.getElementById('review-product').textContent = defect.product?.name || 'Unknown';
+            document.getElementById('review-branch').textContent = defect.branch?.name || 'N/A';
+            document.getElementById('review-type').innerHTML = `<span class="badge">${defect.defectType}</span>`;
+            document.getElementById('review-quantity').textContent = defect.quantity;
+            document.getElementById('review-value').textContent = formatCurrency(defect.lossValue || 0);
+            document.getElementById('review-reporter').textContent = defect.reportedBy?.name || 'N/A';
+            document.getElementById('review-description').textContent = defect.description || 'No description provided';
+            document.getElementById('admin-notes').value = '';
+            document.getElementById('admin-notes').disabled = false;
+
+            // Show images if available
+            if (defect.images && defect.images.length > 0) {
+                document.getElementById('review-images-container').style.display = 'block';
+                document.getElementById('review-images').innerHTML = defect.images.map(img => 
+                    `<img src="${img}" alt="Defect image" onclick="window.open('${img}', '_blank')">`
+                ).join('');
+            } else {
+                document.getElementById('review-images-container').style.display = 'none';
+            }
+
+            // Reset footer for pending items
+            const footer = document.querySelector('#review-modal .modal-footer');
+            footer.innerHTML = `
+                <button type="button" class="btn btn-secondary" onclick="closeReviewModal()">Cancel</button>
+                <button type="button" class="btn btn-danger" onclick="rejectDefect()">
+                    <i class="fas fa-times"></i> Reject
+                </button>
+                <button type="button" class="btn btn-success" onclick="approveDefect()">
+                    <i class="fas fa-check"></i> Approve
+                </button>
+            `;
+        }
+
+        // Close review modal
+        function closeReviewModal() {
+            document.getElementById('review-modal').classList.remove('open');
+            currentDefect = null;
+        }
+
+        // Approve defect
+        async function approveDefect() {
+            if (!currentDefect) return;
+            await updateDefectStatus('approved');
+        }
+
+        // Reject defect
+        async function rejectDefect() {
+            if (!currentDefect) return;
+            await updateDefectStatus('rejected');
+        }
+
+        // Update defect status
+        async function updateDefectStatus(status) {
+            const notes = document.getElementById('admin-notes').value;
+
+            try {
+                let response;
+                if (status === 'approved') {
+                    response = await api.defects.approve(currentDefect._id, {
+                        reviewNotes: notes
+                    });
+                } else if (status === 'rejected') {
+                    response = await api.defects.reject(currentDefect._id, {
+                        reviewNotes: notes
+                    });
+                }
+
+                if (response.success) {
+                    showToast(`Defect ${status} successfully`, 'success');
+                    closeReviewModal();
+                    loadDefects();
+                } else {
+                    showToast(response.error || `Failed to ${status} defect`, 'error');
+                }
+            } catch (error) {
+                console.error('Error updating defect:', error);
+                showToast(`Failed to ${status} defect`, 'error');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserInfo();
+            loadData();
+        });
+    </script>
+
+    <style>
+        .stats-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-row .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: #F59E0B;
+        }
+
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        .badge-secondary {
+            background: rgba(107, 114, 128, 0.1);
+            color: #6B7280;
+        }
+
+        .badge-info {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+
+        .defect-details {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+        }
+
+        .defect-details label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .defect-details p {
+            margin: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .font-bold {
+            font-weight: 600;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .image-grid img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .image-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        .empty-state-inline {
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-inline i {
+            font-size: 2rem;
+            opacity: 0.5;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .stats-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .filter-row {
+                flex-direction: column;
+            }
+            
+            .filter-row select {
+                max-width: none !important;
+            }
+
+            .stats-grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

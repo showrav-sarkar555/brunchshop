@@ -1,0 +1,252 @@
+[
+  {
+    "_id": "69496f75a2ca0eb3dad2afaa",
+    "invoiceNumber": "INV-20251222-00001",
+    "branch": "6949247febf5089c26c17570",
+    "employee": "6949247febf5089c26c175a3",
+    "items": [
+      {
+        "product": "6949247febf5089c26c17573",
+        "productName": "Laptop Pro 15",
+        "sku": "LAP001",
+        "quantity": 5,
+        "unitPrice": 1299.99,
+        "discount": 0,
+        "discountType": "fixed",
+        "subtotal": 6499.95
+      }
+    ],
+    "subtotal": 6499.95,
+    "taxRate": 0,
+    "taxAmount": 0,
+    "totalDiscount": 0,
+    "grandTotal": 6499.95,
+    "paymentMethod": "cash",
+    "paymentStatus": "paid",
+    "amountPaid": 7000,
+    "changeGiven": 500.0500000000002,
+    "status": "completed",
+    "createdAt": "2025-12-22T16:19:01.814Z",
+    "updatedAt": "2025-12-22T16:19:01.814Z",
+    "__v": 0
+  },
+  {
+    "_id": "694a37c8719847e86ed81c3f",
+    "invoiceNumber": "INV-20251223-00001",
+    "branch": "694978eb79e6c248ec7956b4",
+    "employee": "694978ec79e6c248ec7956d0",
+    "items": [
+      {
+        "product": "694978ec79e6c248ec7956be",
+        "productName": "Dell Laptop XPS 15",
+        "sku": "DXP15-001",
+        "quantity": 2,
+        "unitPrice": 135000,
+        "discount": 0,
+        "discountType": "fixed",
+        "subtotal": 270000
+      }
+    ],
+    "subtotal": 270000,
+    "taxRate": 0,
+    "taxAmount": 0,
+    "totalDiscount": 0,
+    "grandTotal": 270000,
+    "paymentMethod": "cash",
+    "paymentStatus": "paid",
+    "amountPaid": 300000,
+    "changeGiven": 30000,
+    "status": "completed",
+    "customerName": "rimu",
+    "createdAt": "2025-12-23T06:33:44.910Z",
+    "updatedAt": "2025-12-23T06:33:44.910Z",
+    "__v": 0
+  },
+  {
+    "_id": "694a3d9f719847e86ed81d3e",
+    "invoiceNumber": "INV-20251223-00002",
+    "branch": "694a2e469e4a98298203658f",
+    "employee": "694a2e469e4a9829820365c2",
+    "items": [
+      {
+        "product": "694a2e469e4a9829820365a4",
+        "productName": "Mechanical Keyboard",
+        "sku": "KEY001",
+        "quantity": 1,
+        "unitPrice": 149.99,
+        "discount": 0,
+        "discountType": "fixed",
+        "subtotal": 149.99
+      }
+    ],
+    "subtotal": 149.99,
+    "taxRate": 0,
+    "taxAmount": 0,
+    "totalDiscount": 0,
+    "grandTotal": 149.99,
+    "paymentMethod": "cash",
+    "paymentStatus": "paid",
+    "amountPaid": 150,
+    "changeGiven": 0.009999999999990905,
+    "status": "completed",
+    "customerName": "rimu",
+    "createdAt": "2025-12-23T06:58:39.067Z",
+    "updatedAt": "2025-12-23T06:58:39.067Z",
+    "__v": 0
+  },
+  {
+    "_id": "694a9425a72efc6e09bb7bd6",
+    "invoiceNumber": "INV-20251223-00003",
+    "branch": "694a2e469e4a98298203658f",
+    "employee": "694a2e469e4a9829820365c2",
+    "items": [
+      {
+        "product": "694a2e469e4a98298203659e",
+        "productName": "USB-C Cable",
+        "sku": "CAB001",
+        "quantity": 3,
+        "unitPrice": 19.99,
+        "discount": 0,
+        "discountType": "fixed",
+        "subtotal": 59.97
+      }
+    ],
+    "subtotal": 59.97,
+    "taxRate": 0,
+    "taxAmount": 0,
+    "totalDiscount": 0,
+    "grandTotal": 59.97,
+    "paymentMethod": "cash",
+    "paymentStatus": "paid",
+    "amountPaid": 60,
+    "changeGiven": 0.030000000000001137,
+    "status": "completed",
+    "createdAt": "2025-12-23T13:07:49.024Z",
+    "updatedAt": "2025-12-23T13:07:49.024Z",
+    "__v": 0
+  },
+  {
+    "_id": "694bb80ae1a381a3fbc33f68",
+    "invoiceNumber": "INV-20251224-00001",
+    "branch": "694978eb79e6c248ec7956b4",
+    "employee": "694978ec79e6c248ec7956d0",
+    "items": [
+      {
+        "product": "694978ec79e6c248ec7956bf",
+        "productName": "Sony Headphones WH-1000XM5",
+        "sku": "SWH5-001",
+        "quantity": 1,
+        "unitPrice": 28000,
+        "discount": 0,
+        "discountType": "fixed",
+        "subtotal": 28000
+      }
+    ],
+    "subtotal": 28000,
+    "taxRate": 0,
+    "taxAmount": 0,
+    "totalDiscount": 0,
+    "grandTotal": 28000,
+    "paymentMethod": "cash",
+    "paymentStatus": "paid",
+    "amountPaid": 28000,
+    "changeGiven": 0,
+    "status": "completed",
+    "createdAt": "2025-12-24T09:53:14.572Z",
+    "updatedAt": "2025-12-24T09:53:14.572Z",
+    "__v": 0
+  },
+  {
+    "_id": "694bbd74bf63f5783526318c",
+    "invoiceNumber": "INV-20251224-00002",
+    "branch": "694978eb79e6c248ec7956b4",
+    "employee": "694978ec79e6c248ec7956d0",
+    "items": [
+      {
+        "product": "694978ec79e6c248ec7956bf",
+        "productName": "Sony Headphones WH-1000XM5",
+        "sku": "SWH5-001",
+        "quantity": 1,
+        "unitPrice": 28000,
+        "discount": 0,
+        "discountType": "fixed",
+        "subtotal": 28000
+      }
+    ],
+    "subtotal": 28000,
+    "taxRate": 0,
+    "taxAmount": 0,
+    "totalDiscount": 0,
+    "grandTotal": 28000,
+    "paymentMethod": "mobile_nagad",
+    "paymentStatus": "paid",
+    "amountPaid": 27975,
+    "changeGiven": 0,
+    "status": "completed",
+    "createdAt": "2025-12-24T10:16:20.937Z",
+    "updatedAt": "2025-12-24T10:44:11.576Z",
+    "__v": 0
+  },
+  {
+    "_id": "694c21435b1ca904b2f94ef3",
+    "invoiceNumber": "INV-20251224-00003",
+    "branch": "694978eb79e6c248ec7956b6",
+    "employee": "694978ec79e6c248ec7956d4",
+    "items": [
+      {
+        "product": "694978ec79e6c248ec7956c5",
+        "productName": "Nintendo Switch OLED",
+        "sku": "NSW-001",
+        "quantity": 1,
+        "unitPrice": 42000,
+        "discount": 0,
+        "discountType": "fixed",
+        "subtotal": 42000
+      }
+    ],
+    "subtotal": 42000,
+    "taxRate": 0,
+    "taxAmount": 0,
+    "totalDiscount": 0,
+    "grandTotal": 42000,
+    "paymentMethod": "card",
+    "paymentStatus": "paid",
+    "amountPaid": 42000,
+    "changeGiven": 0,
+    "status": "completed",
+    "createdAt": "2025-12-24T17:22:11.942Z",
+    "updatedAt": "2025-12-24T17:22:11.942Z",
+    "__v": 0
+  },
+  {
+    "_id": "695b840e78dfbea34f56f325",
+    "invoiceNumber": "INV-20260105-00001",
+    "branch": "694a2e469e4a98298203658f",
+    "employee": "694a2e469e4a9829820365c2",
+    "items": [
+      {
+        "product": "694a2e469e4a982982036592",
+        "productName": "Laptop Pro 15",
+        "sku": "LAP001",
+        "quantity": 1,
+        "unitPrice": 1299.99,
+        "discount": 0,
+        "discountType": "fixed",
+        "subtotal": 1299.99
+      }
+    ],
+    "subtotal": 1299.99,
+    "taxRate": 0,
+    "taxAmount": 0,
+    "totalDiscount": 0,
+    "grandTotal": 1299.99,
+    "paymentMethod": "mobile_bkash",
+    "paymentStatus": "paid",
+    "amountPaid": 1299.99,
+    "changeGiven": 0,
+    "status": "completed",
+    "createdAt": "2026-01-05T09:27:42.381Z",
+    "updatedAt": "2026-01-05T09:30:10.562Z",
+    "__v": 0
+  }
+]

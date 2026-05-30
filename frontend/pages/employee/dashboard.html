@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard - Branch Shop Management</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../../js/theme.js"></script>
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" class="sidebar-brand">
+                <i class="fas fa-store"></i>
+                <span>BranchShop</span>
+            </a>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="dashboard.html" class="nav-link active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="pos.html" class="nav-link">
+                    <i class="fas fa-cash-register"></i>
+                    <span>Point of Sale</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Operations</div>
+                <a href="inventory.html" class="nav-link">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="defects.html" class="nav-link">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Report Defect</span>
+                </a>
+                <a href="sales-history.html" class="nav-link">
+                    <i class="fas fa-receipt"></i>
+                    <span>My Sales</span>
+                </a>
+                <a href="returns.html" class="nav-link">
+                    <i class="fas fa-undo-alt"></i>
+                    <span>Returns & Exchange</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">
+                    <span id="user-initial">E</span>
+                </div>
+                <div class="user-details">
+                    <div class="user-name" id="user-name">Employee</div>
+                    <div class="user-role" id="user-branch">Branch</div>
+                </div>
+                <button class="btn-icon btn-ghost" onclick="logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="branch-info">
+                    <i class="fas fa-store-alt"></i>
+                    <span id="current-branch">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Welcome Card -->
+            <div class="welcome-card mb-4">
+                <div class="welcome-content">
+                    <h2>Welcome back, <span id="welcome-name">Employee</span>!</h2>
+                    <p>Here's your sales summary for today</p>
+                </div>
+                <div class="welcome-action">
+                    <a href="pos.html" class="btn btn-primary btn-lg">
+                        <i class="fas fa-cash-register"></i>
+                        Open POS
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid stats-grid-4 mb-4">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="today-revenue">৳0.00</div>
+                    <div class="stat-label">Today's Sales</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon success">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="today-transactions">0</div>
+                    <div class="stat-label">Transactions</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="items-sold">0</div>
+                    <div class="stat-label">Items Sold</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon info">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="avg-sale">৳0.00</div>
+                    <div class="stat-label">Avg. Sale</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <!-- Recent Sales -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-receipt"></i>
+                            Recent Sales
+                        </h3>
+                        <a href="sales-history.html" class="btn btn-sm btn-ghost">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-sales">
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Stock Alerts -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Low Stock Alerts
+                        </h3>
+                        <a href="inventory.html" class="btn btn-sm btn-ghost">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert-list" id="low-stock-list">
+                            <div class="text-center text-muted p-3">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Offers -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-tags"></i>
+                        Active Offers
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="offer-list" id="active-offers">
+                        <div class="text-center text-muted p-3">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        // Check authentication
+        if (!checkAuth('employee')) {
+            // Will redirect
+        }
+
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Load user info
+        function loadUserInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                const branchName = user.branch?.name || 'No Branch';
+                
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-branch').textContent = branchName;
+                document.getElementById('user-initial').textContent = user.name.charAt(0).toUpperCase();
+                document.getElementById('welcome-name').textContent = user.name.split(' ')[0];
+                document.getElementById('current-branch').textContent = branchName;
+                
+                if (user.avatar) {
+                    document.getElementById('user-avatar').innerHTML = 
+                        `<img src="${user.avatar}" alt="${user.name}">`;
+                }
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                console.log('Loading dashboard...');
+                // Load today's stats
+                const today = new Date().toISOString().split('T')[0];
+                const salesResponse = await api.sales.getAll({
+                    startDate: today,
+                    endDate: today
+                });
+
+                console.log('Sales response:', salesResponse);
+
+                if (salesResponse && salesResponse.success) {
+                    const sales = salesResponse.data || [];
+                    const totalRevenue = sales.reduce((sum, s) => sum + s.grandTotal, 0);
+                    const totalItems = sales.reduce((sum, s) => 
+                        sum + s.items.reduce((i, item) => i + item.quantity, 0), 0);
+                    const avgSale = sales.length > 0 ? totalRevenue / sales.length : 0;
+
+                    document.getElementById('today-revenue').textContent = formatCurrency(totalRevenue);
+                    document.getElementById('today-transactions').textContent = sales.length;
+                    document.getElementById('items-sold').textContent = totalItems;
+                    document.getElementById('avg-sale').textContent = formatCurrency(avgSale);
+
+                    // Recent sales
+                    const tbody = document.getElementById('recent-sales');
+                    if (sales.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">No sales today</td></tr>';
+                    } else {
+                        tbody.innerHTML = sales.slice(0, 5).map(sale => `
+                            <tr>
+                                <td><strong>${sale.invoiceNumber}</strong></td>
+                                <td>${sale.items.reduce((sum, i) => sum + i.quantity, 0)} items</td>
+                                <td>${formatCurrency(sale.grandTotal)}</td>
+                                <td>${formatTime(sale.createdAt)}</td>
+                            </tr>
+                        `).join('');
+                    }
+                }
+
+                // Load low stock items
+                const inventoryResponse = await api.inventory.getLowStock();
+                if (inventoryResponse.success) {
+                    const lowStock = inventoryResponse.data;
+                    const listEl = document.getElementById('low-stock-list');
+                    
+                    if (lowStock.length === 0) {
+                        listEl.innerHTML = '<div class="text-center text-muted p-3"><i class="fas fa-check-circle"></i> All products in stock</div>';
+                    } else {
+                        listEl.innerHTML = lowStock.slice(0, 5).map(item => `
+                            <div class="alert-item ${item.quantity === 0 ? 'danger' : 'warning'}">
+                                <div class="alert-icon">
+                                    <i class="fas ${item.quantity === 0 ? 'fa-times-circle' : 'fa-exclamation-triangle'}"></i>
+                                </div>
+                                <div class="alert-content">
+                                    <strong>${item.product?.name || 'Unknown'}</strong>
+                                    <span>${item.quantity === 0 ? 'Out of stock' : `Only ${item.quantity} left`}</span>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+
+                // Load active offers
+                const offersResponse = await api.offers.getActive();
+                if (offersResponse.success) {
+                    const offers = offersResponse.data;
+                    const listEl = document.getElementById('active-offers');
+                    
+                    if (offers.length === 0) {
+                        listEl.innerHTML = '<div class="text-center text-muted p-3">No active offers</div>';
+                    } else {
+                        listEl.innerHTML = offers.map(offer => {
+                            let discountText = '';
+                            if (offer.type === 'percentage') {
+                                discountText = `${offer.value}% OFF`;
+                            } else if (offer.type === 'fixed') {
+                                discountText = `${formatCurrency(offer.value)} OFF`;
+                            } else if (offer.type === 'buy_x_get_y') {
+                                discountText = `Buy ${offer.buyQuantity || 2} Get ${offer.getQuantity || 1} Free`;
+                            } else {
+                                discountText = offer.description || 'Special Offer';
+                            }
+
+                            return `
+                                <div class="offer-item">
+                                    ${offer.image ? `
+                                    <div class="offer-card-image">
+                                        <img src="${offer.image}" alt="${offer.name}" onerror="this.parentElement.style.display='none'">
+                                    </div>
+                                    ` : ''}
+                                    <div class="offer-card-header">
+                                        <div class="offer-badge">${discountText}</div>
+                                        <span class="badge badge-success">Active</span>
+                                    </div>
+                                    <div class="offer-card-body">
+                                        <h3 class="offer-name">${offer.name}</h3>
+                                        <p class="offer-description">${offer.description || 'Special offer for you!'}</p>
+                                        <div class="offer-details">
+                                            <div class="offer-detail">
+                                                <i class="fas fa-calendar-alt"></i>
+                                                <span>Valid until ${formatDate(offer.endDate)}</span>
+                                            </div>
+                                            ${offer.minPurchase > 0 ? `
+                                            <div class="offer-detail">
+                                                <i class="fas fa-shopping-cart"></i>
+                                                <span>Min. ${formatCurrency(offer.minPurchase)}</span>
+                                            </div>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+                    }
+                }
+
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                // Set default values even on error
+                document.getElementById('today-revenue').textContent = '৳0.00';
+                document.getElementById('today-transactions').textContent = '0';
+                document.getElementById('items-sold').textContent = '0';
+                document.getElementById('avg-sale').textContent = '৳0.00';
+                document.getElementById('recent-sales').innerHTML = '<tr><td colspan="4" class="text-center text-muted">Failed to load data</td></tr>';
+                document.getElementById('low-stock-list').innerHTML = '<div class="text-center text-muted p-3">Failed to load data</div>';
+                document.getElementById('active-offers').innerHTML = '<div class="text-center text-muted p-3">Failed to load data</div>';
+                showToast('Failed to load dashboard data: ' + (error.message || 'Unknown error'), 'error');
+            }
+        }
+
+        // Format time
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserInfo();
+            loadDashboard();
+        });
+    </script>
+
+    <style>
+        .stats-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-content p {
+            opacity: 0.9;
+        }
+
+        .welcome-action .btn {
+            background: white;
+            color: var(--primary);
+        }
+
+        .welcome-action .btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .branch-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            font-weight: 500;
+        }
+
+        .branch-info i {
+            color: var(--primary);
+        }
+
+        .alert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+        }
+
+        .alert-item.warning {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .alert-item.warning .alert-icon {
+            color: #F59E0B;
+        }
+
+        .alert-item.danger {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .alert-item.danger .alert-icon {
+            color: #EF4444;
+        }
+
+        .alert-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .alert-content span {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .offer-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .offer-item {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .offer-item:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            transform: translateY(-6px);
+        }
+
+        .offer-card-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+        }
+
+        .offer-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .offer-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            min-height: 100px;
+        }
+
+        .offer-badge {
+            font-size: 1.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .offer-card-body {
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .offer-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .offer-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .offer-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .offer-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            padding: 0.5rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+        }
+
+        .offer-detail i {
+            width: 20px;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 992px) {
+            .stats-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</body>
+</html>
